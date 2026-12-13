@@ -1,4 +1,5 @@
 export * from './toneSandhi';
+export * from './pitchToneAnalyzer';
 export * from './pronunciationAnalyzer';
 export * from './webSpeechService';
 export * from './audioAnalyzer';

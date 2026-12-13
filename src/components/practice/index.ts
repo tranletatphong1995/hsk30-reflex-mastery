@@ -1,4 +1,5 @@
 export * from './InteractiveSentence';
+export * from './ToneContourChart';
 export * from './PronunciationPanel';
 export * from './MicroMeaningFlash';
 export * from './WaveReviewBanner';

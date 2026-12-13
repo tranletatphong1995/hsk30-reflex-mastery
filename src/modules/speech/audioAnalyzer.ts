@@ -1,8 +1,9 @@
-import type { AcousticMetrics } from '../../types';
+import type { AcousticMetrics, PitchFrameSample } from '../../types';
+import { detectYinPitchHz } from './pitchToneAnalyzer';
 
 /**
- * Lightweight Web Audio API analyzer for real-time amplitude bars,
- * speaking duration, and basic pitch-variance estimation.
+ * Web Audio API analyzer for real-time amplitude bars,
+ * speaking duration, and live YIN F0 pitch contour frames.
  */
 export class AudioMeter {
   private stream: MediaStream | null = null;
@@ -12,6 +13,7 @@ export class AudioMeter {
   private startedAt = 0;
   private samples: number[] = [];
   private pitchSamples: number[] = [];
+  private pitchFrames: PitchFrameSample[] = [];
 
   async start(onVolume: (bars: number[]) => void): Promise<boolean> {
     this.stop();
@@ -38,7 +40,7 @@ export class AudioMeter {
       this.context = new WinAudio();
       const source = this.context.createMediaStreamSource(this.stream);
       this.analyser = this.context.createAnalyser();
-      this.analyser.fftSize = 256;
+      this.analyser.fftSize = 2048;
       source.connect(this.analyser);
 
       const freqData = new Uint8Array(this.analyser.frequencyBinCount);
@@ -46,9 +48,10 @@ export class AudioMeter {
       this.startedAt = performance.now();
       this.samples = [];
       this.pitchSamples = [];
+      this.pitchFrames = [];
 
       const tick = () => {
-        if (!this.analyser) return;
+        if (!this.analyser || !this.context) return;
         this.analyser.getByteFrequencyData(freqData);
         this.analyser.getFloatTimeDomainData(timeData);
 
@@ -57,9 +60,15 @@ export class AudioMeter {
         const avg = sum / freqData.length / 255;
         this.samples.push(avg);
 
-        if (avg > 0.04) {
-          const zcr = estimateZeroCrossings(timeData);
-          this.pitchSamples.push(zcr);
+        const { f0Hz, rms } = detectYinPitchHz(timeData, this.context.sampleRate);
+        this.pitchFrames.push({
+          timeMs: Math.round(performance.now() - this.startedAt),
+          f0Hz,
+          rms,
+        });
+
+        if (f0Hz !== null) {
+          this.pitchSamples.push(f0Hz);
         }
 
         const bars: number[] = [];
@@ -106,24 +115,18 @@ export class AudioMeter {
     this.analyser = null;
     this.startedAt = 0;
 
+    const capturedFrames = this.pitchFrames;
+    this.pitchFrames = [];
+
     return {
       durationMs,
       averageVolume: Number(avgVol.toFixed(3)),
       peakVolume: Number(peakVol.toFixed(3)),
       voicedRatio: Number(voicedRatio.toFixed(3)),
       pitchVariance: Number(pitchVariance.toFixed(2)),
+      pitchFrames: capturedFrames,
     };
   }
-}
-
-function estimateZeroCrossings(buf: Float32Array): number {
-  let crossings = 0;
-  for (let i = 1; i < buf.length; i++) {
-    if ((buf[i - 1] >= 0 && buf[i] < 0) || (buf[i - 1] < 0 && buf[i] >= 0)) {
-      crossings++;
-    }
-  }
-  return crossings;
 }
 
 function computeStdDev(values: number[]): number {

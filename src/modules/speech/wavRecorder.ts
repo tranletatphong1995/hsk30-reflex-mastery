@@ -1,6 +1,8 @@
 export interface RecordedWavResult {
   wavBuffer: ArrayBuffer;
   durationSeconds: number;
+  pcmSamples: Float32Array;
+  sampleRate: number;
 }
 
 const TARGET_SAMPLE_RATE = 16000;
@@ -141,9 +143,11 @@ export class WavSpeechRecorder {
           const ctx = decodeCtx || new WinAudio();
           const decoded = await ctx.decodeAudioData(rawBuf);
           const channel0 = decoded.getChannelData(0);
-          const wavBuffer = encodeMonoWav16k(channel0, decoded.sampleRate);
+          const pcmSamples = new Float32Array(channel0);
+          const sampleRate = decoded.sampleRate;
+          const wavBuffer = encodeMonoWav16k(pcmSamples, sampleRate);
           ctx.close().catch(() => {});
-          callbacks.onComplete({ wavBuffer, durationSeconds });
+          callbacks.onComplete({ wavBuffer, durationSeconds, pcmSamples, sampleRate });
         } catch {
           decodeCtx?.close().catch(() => {});
           callbacks.onError('Không thể giải mã đoạn ghi âm trên thiết bị này.');

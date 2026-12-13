@@ -9,6 +9,7 @@ import type {
 } from '../../types';
 import { LEARNING_RULES } from '../../config/appConfig';
 import { analyzeTargetSyllables, stripPunctuation, type SyllableInfo } from './toneSandhi';
+import { analyzePitchFromFrames } from './pitchToneAnalyzer';
 
 const CONFUSABLE_INITIAL_PAIRS = new Set([
   'zh|z', 'z|zh',
@@ -292,15 +293,49 @@ export function evaluatePronunciation(
       Math.max(1, bestCharFeedback.length)
   );
 
+  const pitchContour = acoustic?.pitchFrames
+    ? analyzePitchFromFrames(acoustic.pitchFrames, targetChinese) || undefined
+    : undefined;
+
+  // Tighten character feedback if browser STT guessed the Hanzi via context,
+  // yet the real acoustic YIN pitch contour was clearly broken (< 58%).
+  if (pitchContour) {
+    bestCharFeedback = bestCharFeedback.map((cf, idx) => {
+      const sylContour = pitchContour.syllables[idx];
+      const voicedCount = sylContour
+        ? sylContour.userCurve.filter((v) => v !== null).length
+        : 0;
+      if (
+        cf.status === 'correct' &&
+        sylContour &&
+        voicedCount >= 3 &&
+        sylContour.contourScore < 58
+      ) {
+        return {
+          ...cf,
+          status: 'tone_error',
+          score: Math.min(cf.score, 62),
+          tipVi:
+            sylContour.feedbackVi ||
+            `Đường cong thanh ${sylContour.expectedTone} ở "${cf.targetChar}" chưa chuẩn (${sylContour.contourScore}%).`,
+        };
+      }
+      return cf;
+    });
+  }
+
   const toneCorrectCount = bestCharFeedback.filter((c) => c.status === 'correct').length;
   const toneErrorPenalty = bestCharFeedback.filter((c) => c.status === 'tone_error').length * 0.45;
-  const toneScore = Math.max(
+  const textToneScore = Math.max(
     0,
     Math.min(
       100,
       Math.round(((toneCorrectCount + toneErrorPenalty) / Math.max(1, bestCharFeedback.length)) * 100)
     )
   );
+  const toneScore = pitchContour
+    ? Math.round(textToneScore * 0.55 + pitchContour.overallPitchScore * 0.45)
+    : textToneScore;
 
   const fluencyScore = computeFluencyScore(targetSyllables.length, acoustic);
   const asrConfidencePct = Math.round(
@@ -370,6 +405,7 @@ export function evaluatePronunciation(
     wordFeedback,
     characterFeedback: bestCharFeedback,
     wrongWords,
+    ...(pitchContour ? { pitchContour } : {}),
     timestamp: Date.now(),
   };
 }

@@ -2,6 +2,7 @@ import React from 'react';
 import { AlertTriangle, CheckCircle2, Volume2 } from 'lucide-react';
 import type { PronunciationResult } from '../../types';
 import { Badge, Card } from '../ui';
+import { ToneContourChart } from './ToneContourChart';
 
 interface PronunciationPanelProps {
   result: PronunciationResult | null;
@@ -181,6 +182,11 @@ export const PronunciationPanel: React.FC<PronunciationPanelProps> = ({
             ))}
           </div>
         </div>
+      )}
+
+      {/* 4-Tone Pitch Contour Comparison Chart */}
+      {result.pitchContour && result.pitchContour.syllables.length > 0 && (
+        <ToneContourChart analysis={result.pitchContour} onSpeakWord={onSpeakWord} />
       )}
     </Card>
   );

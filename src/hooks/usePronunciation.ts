@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PronunciationResult, SentenceToken, SpeechCapability } from '../types';
 import {
+  analyzePitchFromPcm,
   assessWithGemini,
   AudioMeter,
   detectSpeechCapability,
@@ -126,12 +127,13 @@ export function usePronunciation({
       const ok = await wavRecorderRef.current.start({
         onStart: () => setIsListening(true),
         onVolume: (bars) => setVolumeBars(bars),
-        onComplete: async ({ wavBuffer, durationSeconds }) => {
+        onComplete: async ({ wavBuffer, durationSeconds, pcmSamples, sampleRate }) => {
           setIsListening(false);
           setVolumeBars(new Array(12).fill(0.15));
           setIsAssessing(true);
 
           const cur = latestOptionsRef.current;
+          const localPitch = analyzePitchFromPcm(pcmSamples, sampleRate, cur.targetChinese);
           const outcome = await assessWithGemini({
             wavBuffer,
             referenceText: cur.targetChinese,
@@ -146,11 +148,14 @@ export function usePronunciation({
               type: 'RECORD_GEMINI_USAGE',
               audioSeconds: outcome.billedSeconds || durationSeconds,
             });
-            const mapped = mapGeminiToPronunciationResult(
-              outcome.geminiData,
-              cur.targetChinese,
-              cur.tokens
-            );
+            const mapped = {
+              ...mapGeminiToPronunciationResult(
+                outcome.geminiData,
+                cur.targetChinese,
+                cur.tokens
+              ),
+              ...(localPitch ? { pitchContour: localPitch } : {}),
+            };
             setLastResult(mapped);
             cur.onEvaluated(mapped);
             scheduleAutoNext(startOnce);

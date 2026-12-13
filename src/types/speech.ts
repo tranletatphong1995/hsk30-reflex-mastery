@@ -40,12 +40,38 @@ export interface WordPronunciationFeedback {
   phonemes?: PhonemeDetail[];
 }
 
+export interface PitchFrameSample {
+  timeMs: number;
+  f0Hz: number | null;
+  rms: number;
+}
+
+export interface SyllablePitchContour {
+  index: number;
+  char: string;
+  pinyin: string;
+  expectedTone: number;
+  matchedTone: number;
+  contourScore: number;
+  userCurve: Array<number | null>;
+  targetCurve: number[];
+  feedbackVi?: string;
+}
+
+export interface PitchContourAnalysis {
+  overallPitchScore: number;
+  voicedFrameCount: number;
+  pitchRangeSemitones: number;
+  syllables: SyllablePitchContour[];
+}
+
 export interface AcousticMetrics {
   durationMs: number;
   averageVolume: number;
   peakVolume: number;
   voicedRatio: number;
   pitchVariance: number;
+  pitchFrames?: PitchFrameSample[];
 }
 
 export interface AsrAlternative {
@@ -67,6 +93,7 @@ export interface PronunciationResult {
   wordFeedback: WordPronunciationFeedback[];
   characterFeedback: CharacterPronunciationFeedback[];
   wrongWords: WordPronunciationFeedback[];
+  pitchContour?: PitchContourAnalysis;
   timestamp: number;
 }
 

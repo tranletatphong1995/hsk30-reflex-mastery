@@ -11,13 +11,9 @@ import type {
   ExamAnswerRecord,
   ExamAttempt,
   ExamQuestion,
-  PronunciationResult,
   SentenceItem,
 } from '../../types';
-import {
-  evaluatePronunciation,
-  WebSpeechRecognizer,
-} from '../../modules/speech';
+import { usePronunciation } from '../../hooks';
 import { Badge, Button, Card } from '../ui';
 import { HanziStrokeCanvas } from '../writing';
 
@@ -40,13 +36,39 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({
   const [answers, setAnswers] = useState<Record<string, ExamAnswerRecord>>({});
 
   // Section states
-  const [isListening, setIsListening] = useState(false);
-  const [micNote, setMicNote] = useState<string | null>(null);
-  const [pronRes, setPronRes] = useState<PronunciationResult | null>(null);
   const [selectedMc, setSelectedMc] = useState<number | null>(null);
   const [pickedTiles, setPickedTiles] = useState<number[]>([]);
 
   const question: ExamQuestion | undefined = attempt.questions[currentIdx];
+  const sourceSentence = useMemo(
+    () => (question ? sentences.find((s) => s.id === question.sourceSentenceId) : undefined),
+    [question, sentences]
+  );
+
+  const {
+    isListening,
+    isAssessing,
+    lastResult: pronRes,
+    setLastResult: setPronRes,
+    micError: micNote,
+    setMicError: setMicNote,
+    toggleListening: handleSpeakQuestion,
+    stopListening,
+  } = usePronunciation({
+    targetChinese: question?.targetChinese || '',
+    tokens: sourceSentence?.tokens || [],
+    autoLoop: false,
+    isTtsSpeaking: false,
+    onEvaluated: (res) => {
+      if (!question) return;
+      saveAnswer({
+        questionId: question.id,
+        isCorrect: res.nativeScore >= 75,
+        score: res.nativeScore,
+        userAnswerSummary: res.transcript,
+      });
+    },
+  });
 
   const availableTileIndices = useMemo(() => {
     if (!question?.shuffledTokens) return [];
@@ -65,6 +87,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({
   };
 
   const resetLocalInputs = () => {
+    stopListening();
     setPronRes(null);
     setMicNote(null);
     setSelectedMc(null);
@@ -73,42 +96,12 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({
 
   const handleNext = () => {
     if (isLast) {
+      stopListening();
       onFinishAttempt({ ...attempt, answers });
     } else {
       setCurrentIdx((i) => i + 1);
       resetLocalInputs();
     }
-  };
-
-  const handleSpeakQuestion = () => {
-    if (!question.targetChinese) return;
-    setMicNote(null);
-    const rec = new WebSpeechRecognizer();
-    const ok = rec.start({
-      onStart: () => setIsListening(true),
-      onFinal: (alts) => {
-        setIsListening(false);
-        const sourceSentence = sentences.find((s) => s.id === question.sourceSentenceId);
-        const res = evaluatePronunciation(
-          question.targetChinese!,
-          sourceSentence?.tokens || [],
-          alts
-        );
-        setPronRes(res);
-        saveAnswer({
-          questionId: question.id,
-          isCorrect: res.nativeScore >= 75,
-          score: res.nativeScore,
-          userAnswerSummary: res.transcript,
-        });
-      },
-      onError: (_code, msg) => {
-        setIsListening(false);
-        setMicNote(msg);
-      },
-      onEnd: () => setIsListening(false),
-    });
-    if (!ok) setIsListening(false);
   };
 
   const handlePickMc = (idx: number) => {
@@ -179,10 +172,11 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({
               <Button
                 variant={isListening ? 'danger' : 'primary'}
                 size="lg"
+                disabled={isAssessing}
                 onClick={handleSpeakQuestion}
               >
                 {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-                {isListening ? 'Đang nghe...' : 'Bấm để đọc câu thi'}
+                {isAssessing ? 'Đang chấm Azure...' : isListening ? 'Dừng nghe' : 'Bấm để đọc câu thi'}
               </Button>
               <Button
                 variant="outline"

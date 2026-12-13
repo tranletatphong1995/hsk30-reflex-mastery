@@ -58,6 +58,7 @@ const AppContent: React.FC = () => {
             <PracticeStudio
               dataset={activeDataset}
               onGoToExam={() => setActiveTab('exam')}
+              onOpenSettings={() => setSettingsOpen(true)}
             />
           )}
           {activeTab === 'roadmap' && (

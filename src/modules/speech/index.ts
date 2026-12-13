@@ -3,3 +3,7 @@ export * from './pronunciationAnalyzer';
 export * from './webSpeechService';
 export * from './audioAnalyzer';
 export * from './ttsService';
+export * from './azureQuotaManager';
+export * from './wavRecorder';
+export * from './azurePronunciationMapper';
+export * from './azureSpeechClient';

@@ -6,6 +6,7 @@ import {
   saveProgressState,
   type ProgressAction,
 } from '../modules/storage';
+import { checkAzureServerStatus } from '../modules/speech';
 import { loadLevelDataset } from '../data/curriculumLoader';
 
 interface LearningStoreContextValue {
@@ -16,6 +17,8 @@ interface LearningStoreContextValue {
   datasetError: string | null;
   allLoadedDatasets: Partial<Record<HskLevel, LevelDataset>>;
   ensureLevelLoaded: (level: HskLevel) => Promise<LevelDataset>;
+  azureServerConfigured: boolean;
+  azureServerRegion: string | null;
 }
 
 const LearningStoreContext = createContext<LearningStoreContextValue | null>(null);
@@ -27,11 +30,26 @@ export const LearningStoreProvider: React.FC<{ children: React.ReactNode }> = ({
   const [loadedDatasets, setLoadedDatasets] = useState<Partial<Record<HskLevel, LevelDataset>>>({});
   const [loadingLevel, setLoadingLevel] = useState<boolean>(true);
   const [datasetError, setDatasetError] = useState<string | null>(null);
+  const [azureServerConfigured, setAzureServerConfigured] = useState(false);
+  const [azureServerRegion, setAzureServerRegion] = useState<string | null>(null);
 
   // Persist progress state on every change
   useEffect(() => {
     saveProgressState(state);
   }, [state]);
+
+  // Reconcile Azure quota cycle on mount & whenever tab returns to foreground
+  useEffect(() => {
+    dispatch({ type: 'RECONCILE_AZURE_QUOTA' });
+    checkAzureServerStatus().then((status) => {
+      setAzureServerConfigured(status.serverConfigured);
+      setAzureServerRegion(status.region);
+    });
+
+    const onFocus = () => dispatch({ type: 'RECONCILE_AZURE_QUOTA' });
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, []);
 
   // Apply Dark Ink mode class on <html>
   useEffect(() => {
@@ -82,6 +100,8 @@ export const LearningStoreProvider: React.FC<{ children: React.ReactNode }> = ({
         datasetError,
         allLoadedDatasets: loadedDatasets,
         ensureLevelLoaded,
+        azureServerConfigured,
+        azureServerRegion,
       }}
     >
       {children}

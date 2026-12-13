@@ -7,6 +7,7 @@ interface PronunciationPanelProps {
   result: PronunciationResult | null;
   interimTranscript: string;
   isListening: boolean;
+  isAssessing?: boolean;
   onSpeakWord: (text: string, rate?: number) => void;
 }
 
@@ -14,8 +15,19 @@ export const PronunciationPanel: React.FC<PronunciationPanelProps> = ({
   result,
   interimTranscript,
   isListening,
+  isAssessing = false,
   onSpeakWord,
 }) => {
+  if (isAssessing) {
+    return (
+      <Card padding="sm" className="bg-blue-500/8 border-blue-500/25">
+        <div className="text-xs sm:text-sm text-center font-semibold text-blue-700 dark:text-blue-300 animate-pulse">
+          Đang gửi âm thanh 16kHz tới Azure Speech để chấm từng âm vị & thanh điệu...
+        </div>
+      </Card>
+    );
+  }
+
   if (isListening && !result) {
     return (
       <Card padding="sm" className="bg-[var(--bg-subtle)]/70">
@@ -69,13 +81,18 @@ export const PronunciationPanel: React.FC<PronunciationPanelProps> = ({
           </div>
         </div>
 
-        <Badge tone={scoreTone}>
-          {result.nativeScore >= 85
-            ? 'Chuẩn bản xứ'
-            : result.nativeScore >= 65
-            ? 'Khá tốt'
-            : 'Cần sửa phát âm'}
-        </Badge>
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <Badge tone={result.engineUsed === 'azure' ? 'blue' : 'neutral'}>
+            {result.engineUsed === 'azure' ? 'Azure Khắt Khe' : 'Web Speech Free'}
+          </Badge>
+          <Badge tone={scoreTone}>
+            {result.nativeScore >= 85
+              ? 'Chuẩn bản xứ'
+              : result.nativeScore >= 65
+              ? 'Khá tốt'
+              : 'Cần sửa phát âm'}
+          </Badge>
+        </div>
       </div>
 
       {/* 3 Sub-metrics */}
@@ -124,13 +141,33 @@ export const PronunciationPanel: React.FC<PronunciationPanelProps> = ({
                 key={`${w.token.text}-${i}`}
                 className="flex items-center justify-between gap-2 p-2 rounded-xl bg-red-500/8 border border-red-500/20 text-xs"
               >
-                <div className="min-w-0">
-                  <span className="font-hanzi text-base font-bold text-red-700 dark:text-red-300 mr-2">
-                    {w.token.text}
-                  </span>
-                  <span className="text-[var(--text-ink)]">
-                    {w.tipVi || `Cần đọc chuẩn: ${w.token.pinyin}`}
-                  </span>
+                <div className="min-w-0 space-y-1">
+                  <div>
+                    <span className="font-hanzi text-base font-bold text-red-700 dark:text-red-300 mr-2">
+                      {w.token.text}
+                    </span>
+                    <span className="text-[var(--text-ink)]">
+                      {w.tipVi || `Cần đọc chuẩn: ${w.token.pinyin}`}
+                    </span>
+                  </div>
+                  {w.phonemes && w.phonemes.length > 0 && (
+                    <div className="flex flex-wrap gap-1">
+                      {w.phonemes.map((ph, pIdx) => (
+                        <span
+                          key={`${ph.phoneme}-${pIdx}`}
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                            ph.accuracyScore >= 85
+                              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                              : ph.accuracyScore >= 70
+                              ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                              : 'bg-red-500/20 text-red-700 dark:text-red-300'
+                          }`}
+                        >
+                          {ph.phoneme}: {ph.accuracyScore}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <button
                   type="button"

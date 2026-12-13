@@ -1,5 +1,9 @@
 import type { HskLevel, LevelProgress, UserProgressState } from '../../types';
 import { STORAGE_KEY } from '../../config/appConfig';
+import {
+  createInitialAzureQuotaState,
+  reconcileQuotaCycle,
+} from '../speech/azureQuotaManager';
 
 function createInitialLevelProgress(level: HskLevel, unlocked: boolean): LevelProgress {
   return {
@@ -32,6 +36,7 @@ export function createInitialProgressState(): UserProgressState {
       darkMode: false,
       soundEffects: true,
     },
+    azureQuota: createInitialAzureQuotaState(),
     levels: {
       1: createInitialLevelProgress(1, true),
       2: createInitialLevelProgress(2, false),
@@ -58,6 +63,10 @@ export function loadProgressState(): UserProgressState {
         ...fallback.settings,
         ...(parsed.settings || {}),
       },
+      azureQuota: reconcileQuotaCycle({
+        ...fallback.azureQuota,
+        ...(parsed.azureQuota || {}),
+      }),
       levels: {
         1: { ...fallback.levels[1], ...(parsed.levels[1] || {}), unlocked: true },
         2: { ...fallback.levels[2], ...(parsed.levels[2] || {}) },
@@ -99,6 +108,10 @@ export function importProgressToken(token: string): UserProgressState | null {
       ...base,
       ...parsed,
       settings: { ...base.settings, ...(parsed.settings || {}) },
+      azureQuota: reconcileQuotaCycle({
+        ...base.azureQuota,
+        ...(parsed.azureQuota || {}),
+      }),
       levels: {
         1: { ...base.levels[1], ...(parsed.levels[1] || {}), unlocked: true },
         2: { ...base.levels[2], ...(parsed.levels[2] || {}) },

@@ -1,5 +1,19 @@
 import type { HskLevel } from './curriculum';
 import type { ExamResult, RemediationItem } from './exam';
+import type { EnginePreference } from './speech';
+
+export interface AzureQuotaState {
+  enginePreference: EnginePreference;
+  customKey: string;
+  customRegion: string;
+  monthlyLimitSeconds: number;
+  cycleAnchorDate: string; // YYYY-MM-DD (resource creation / billing anchor date)
+  cycleStartAt: number;
+  nextResetAt: number;
+  usedSeconds: number;
+  exhaustedUntilReset: boolean;
+  exhaustedReason?: 'local_5h_cap' | 'azure_quota_http';
+}
 
 export type ScaffoldingPhase = 1 | 2 | 3 | 4;
 
@@ -85,5 +99,6 @@ export interface UserProgressState {
   streakDays: number;
   lastStudyDate: string;
   settings: UserSettings;
+  azureQuota: AzureQuotaState;
   levels: Record<HskLevel, LevelProgress>;
 }

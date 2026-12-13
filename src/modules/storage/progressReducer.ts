@@ -1,4 +1,5 @@
 import type {
+  AzureQuotaState,
   ExamResult,
   HskLevel,
   SentenceProgress,
@@ -6,6 +7,12 @@ import type {
   UserSettings,
 } from '../../types';
 import { LEARNING_RULES } from '../../config/appConfig';
+import {
+  computeCycleWindow,
+  markAzureExhaustedByServer,
+  reconcileQuotaCycle,
+  recordAzureUsage,
+} from '../speech/azureQuotaManager';
 import { buildWaveReviewGate } from '../srs';
 import {
   createRemediationQueue,
@@ -81,6 +88,10 @@ export type ProgressAction =
       sentenceId: string;
     }
   | { type: 'UPDATE_SETTINGS'; patch: Partial<UserSettings> }
+  | { type: 'RECONCILE_AZURE_QUOTA'; nowMs?: number }
+  | { type: 'RECORD_AZURE_USAGE'; audioSeconds: number; nowMs?: number }
+  | { type: 'MARK_AZURE_EXHAUSTED'; nowMs?: number }
+  | { type: 'UPDATE_AZURE_CONFIG'; patch: Partial<AzureQuotaState> }
   | { type: 'IMPORT_STATE'; state: UserProgressState }
   | { type: 'RESET_ALL' };
 
@@ -536,6 +547,47 @@ export function progressReducer(
           ...state.settings,
           ...action.patch,
         },
+      };
+    }
+
+    case 'RECONCILE_AZURE_QUOTA': {
+      const nextQuota = reconcileQuotaCycle(state.azureQuota, action.nowMs);
+      if (nextQuota === state.azureQuota) return state;
+      return {
+        ...state,
+        azureQuota: nextQuota,
+      };
+    }
+
+    case 'RECORD_AZURE_USAGE': {
+      return {
+        ...state,
+        azureQuota: recordAzureUsage(state.azureQuota, action.audioSeconds, action.nowMs),
+      };
+    }
+
+    case 'MARK_AZURE_EXHAUSTED': {
+      return {
+        ...state,
+        azureQuota: markAzureExhaustedByServer(state.azureQuota, action.nowMs),
+      };
+    }
+
+    case 'UPDATE_AZURE_CONFIG': {
+      const merged: AzureQuotaState = {
+        ...state.azureQuota,
+        ...action.patch,
+      };
+      if (action.patch.cycleAnchorDate) {
+        const { cycleStartAt, nextResetAt } = computeCycleWindow(action.patch.cycleAnchorDate);
+        merged.cycleStartAt = cycleStartAt;
+        merged.nextResetAt = nextResetAt;
+        merged.exhaustedUntilReset = merged.usedSeconds >= merged.monthlyLimitSeconds;
+        merged.exhaustedReason = merged.exhaustedUntilReset ? 'local_5h_cap' : undefined;
+      }
+      return {
+        ...state,
+        azureQuota: merged,
       };
     }
 

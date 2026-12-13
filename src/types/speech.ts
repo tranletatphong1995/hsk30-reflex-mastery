@@ -2,6 +2,17 @@ import type { SentenceToken } from './curriculum';
 
 export type PhonemeStatus = 'correct' | 'tone_error' | 'near_phonetic' | 'wrong' | 'missing';
 
+export type SpeechEngineMode = 'azure' | 'free';
+
+export type EnginePreference = 'auto' | 'free_only';
+
+export interface PhonemeDetail {
+  phoneme: string;
+  accuracyScore: number;
+  isToneBearing: boolean;
+  toneDigit?: number;
+}
+
 export interface CharacterPronunciationFeedback {
   index: number;
   targetChar: string;
@@ -24,6 +35,7 @@ export interface WordPronunciationFeedback {
   spokenPinyin: string;
   tipVi?: string;
   characters: CharacterPronunciationFeedback[];
+  phonemes?: PhonemeDetail[];
 }
 
 export interface AcousticMetrics {
@@ -45,6 +57,8 @@ export interface PronunciationResult {
   toneScore: number;
   fluencyScore: number;
   asrConfidence: number;
+  completenessScore?: number;
+  engineUsed?: SpeechEngineMode;
   transcript: string;
   isPassable: boolean;
   summaryVi: string;

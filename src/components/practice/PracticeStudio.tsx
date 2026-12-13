@@ -23,6 +23,7 @@ import type {
 import { LEARNING_RULES } from '../../config/appConfig';
 import { lookupVocabAcrossLoaded } from '../../data/curriculumLoader';
 import { canAdvanceSentence, getScaffoldingState } from '../../modules/srs';
+import { formatRemainingTimeVi } from '../../modules/speech';
 import { getNextUnresolvedRemediation } from '../../modules/exam';
 import {
   useKeyboardShortcuts,
@@ -48,11 +49,13 @@ import { RecallTestModal } from './RecallTestModal';
 interface PracticeStudioProps {
   dataset: LevelDataset;
   onGoToExam: () => void;
+  onOpenSettings: () => void;
 }
 
 export const PracticeStudio: React.FC<PracticeStudioProps> = ({
   dataset,
   onGoToExam,
+  onOpenSettings,
 }) => {
   const { state, dispatch } = useLearningStore();
   const levelProgress = state.levels[dataset.level];
@@ -179,11 +182,14 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
 
   const {
     isListening,
+    isAssessing,
     interimTranscript,
     volumeBars,
     lastResult,
     setLastResult,
     micError,
+    failoverNotice,
+    engineResolution,
     capability,
     toggleListening,
     stopListening,
@@ -293,23 +299,48 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={() =>
-            dispatch({
-              type: 'UPDATE_SETTINGS',
-              patch: { autoLoopMic: !state.settings.autoLoopMic },
-            })
-          }
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-            state.settings.autoLoopMic
-              ? 'bg-[var(--cinnabar)] text-white border-[var(--cinnabar)]'
-              : 'bg-[var(--bg-surface)] text-[var(--text-muted)] border-[var(--border-ink)]'
-          }`}
-        >
-          <Repeat className="w-3.5 h-3.5" />
-          Đọc liên hoàn 100x: {state.settings.autoLoopMic ? 'BẬT' : 'TẮT'}
-        </button>
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            type="button"
+            onClick={onOpenSettings}
+            title={engineResolution.reasonVi}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+              engineResolution.engine === 'azure'
+                ? 'bg-blue-500/12 text-blue-700 dark:text-blue-300 border-blue-500/30'
+                : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25'
+            }`}
+          >
+            {engineResolution.engine === 'azure' ? (
+              <span>
+                Azure Khắt Khe • Còn {formatRemainingTimeVi(engineResolution.remainingSeconds)}/5g
+              </span>
+            ) : engineResolution.hasCredentials && state.azureQuota.exhaustedUntilReset ? (
+              <span>
+                Tự chuyển Free • Mở lại Azure sau {engineResolution.resetCountdownVi}
+              </span>
+            ) : (
+              <span>Chế độ Free • Bật Azure 5g/tháng</span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              dispatch({
+                type: 'UPDATE_SETTINGS',
+                patch: { autoLoopMic: !state.settings.autoLoopMic },
+              })
+            }
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+              state.settings.autoLoopMic
+                ? 'bg-[var(--cinnabar)] text-white border-[var(--cinnabar)]'
+                : 'bg-[var(--bg-surface)] text-[var(--text-muted)] border-[var(--border-ink)]'
+            }`}
+          >
+            <Repeat className="w-3.5 h-3.5" />
+            Đọc liên hoàn 100x: {state.settings.autoLoopMic ? 'BẬT' : 'TẮT'}
+          </button>
+        </div>
       </div>
 
       {/* Mode 1: Remediation Lock Banner */}
@@ -473,15 +504,22 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
         </div>
 
         {/* Waveform & Pronunciation Analysis Feedback */}
-        {(isListening || lastResult) && (
+        {(isListening || isAssessing || lastResult) && (
           <div className="space-y-3">
             {isListening && <WaveformBars bars={volumeBars} active={isListening} />}
             <PronunciationPanel
               result={lastResult}
               interimTranscript={interimTranscript}
               isListening={isListening}
+              isAssessing={isAssessing}
               onSpeakWord={(txt, rate) => speak(txt, rate)}
             />
+          </div>
+        )}
+
+        {failoverNotice && (
+          <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-xs text-blue-800 dark:text-blue-200">
+            {failoverNotice}
           </div>
         )}
 
@@ -534,16 +572,27 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
               <Button
                 variant={isListening ? 'danger' : 'primary'}
                 size="lg"
+                disabled={isAssessing}
                 onClick={
-                  capability.speechRecognitionSupported
+                  engineResolution.engine === 'azure' || capability.speechRecognitionSupported
                     ? toggleListening
                     : handleManualPracticeRep
                 }
               >
-                {isListening ? (
+                {isAssessing ? (
+                  <>
+                    <RotateCw className="w-5 h-5 animate-spin" />
+                    Đang chấm Azure...
+                  </>
+                ) : isListening ? (
                   <>
                     <MicOff className="w-5 h-5" />
                     Dừng nghe
+                  </>
+                ) : engineResolution.engine === 'azure' ? (
+                  <>
+                    <Mic className="w-5 h-5" />
+                    Đọc & Chấm Azure
                   </>
                 ) : capability.speechRecognitionSupported ? (
                   <>

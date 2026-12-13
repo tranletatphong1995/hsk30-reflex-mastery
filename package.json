@@ -13,6 +13,7 @@
     "validate:curriculum": "node scripts/validate-curriculum.mjs"
   },
   "dependencies": {
+    "@vercel/functions": "^4.0.0",
     "hanzi-writer": "^3.7.3",
     "lucide-react": "^0.475.0",
     "pinyin-pro": "^3.26.0",
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",

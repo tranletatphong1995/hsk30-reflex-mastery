@@ -1,18 +1,18 @@
 import type { HskLevel } from './curriculum';
 import type { ExamResult, RemediationItem } from './exam';
-import type { EnginePreference } from './speech';
+import type { EnginePreference, GeminiModelId } from './speech';
 
-export interface AzureQuotaState {
+export interface GeminiQuotaState {
   enginePreference: EnginePreference;
   customKey: string;
-  customRegion: string;
-  monthlyLimitSeconds: number;
-  cycleAnchorDate: string; // YYYY-MM-DD (resource creation / billing anchor date)
+  model: GeminiModelId;
+  dailyRequestLimit: number;
+  usedRequestsToday: number;
+  usedSecondsToday: number;
   cycleStartAt: number;
-  nextResetAt: number;
-  usedSeconds: number;
-  exhaustedUntilReset: boolean;
-  exhaustedReason?: 'local_5h_cap' | 'azure_quota_http';
+  nextResetAt: number; // Next midnight America/Los_Angeles (PT)
+  dailyExhausted: boolean;
+  rpmCooldownUntil: number;
 }
 
 export type ScaffoldingPhase = 1 | 2 | 3 | 4;
@@ -99,6 +99,6 @@ export interface UserProgressState {
   streakDays: number;
   lastStudyDate: string;
   settings: UserSettings;
-  azureQuota: AzureQuotaState;
+  geminiQuota: GeminiQuotaState;
   levels: Record<HskLevel, LevelProgress>;
 }

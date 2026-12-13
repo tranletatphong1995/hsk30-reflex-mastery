@@ -3,9 +3,9 @@ import {
   Check,
   Copy,
   Download,
-  KeyRound,
   Moon,
   RefreshCw,
+  Sparkles,
   Sun,
   Trash2,
   Upload,
@@ -15,11 +15,11 @@ import { BRAND } from '../../config/appConfig';
 import {
   detectSpeechCapability,
   exportProgressToken,
-  formatRemainingTimeVi,
   importProgressToken,
   resolveActiveSpeechEngine,
 } from '../../modules';
 import { useLearningStore, useTts } from '../../hooks';
+import type { GeminiModelId } from '../../types';
 import { Badge, Button, ModalSheet } from '../ui';
 
 interface SettingsModalProps {
@@ -27,20 +27,16 @@ interface SettingsModalProps {
   onClose: () => void;
 }
 
-const AZURE_REGIONS = [
-  { value: 'southeastasia', label: 'Southeast Asia (Singapore - gần VN nhất)' },
-  { value: 'eastasia', label: 'East Asia (Hong Kong)' },
-  { value: 'japaneast', label: 'Japan East (Tokyo)' },
-  { value: 'eastus', label: 'East US (Virginia)' },
-  { value: 'westus2', label: 'West US 2 (Washington)' },
-  { value: 'westeurope', label: 'West Europe (Netherlands)' },
+const GEMINI_MODELS: Array<{ value: GeminiModelId; label: string }> = [
+  { value: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash (Nghe & chấm thanh điệu chuẩn nhất)' },
+  { value: 'gemini-2.5-flash-lite', label: 'Gemini 2.5 Flash-Lite (Siêu nhanh, hạn mức cao hơn)' },
 ];
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   open,
   onClose,
 }) => {
-  const { state, dispatch, azureServerConfigured, azureServerRegion } = useLearningStore();
+  const { state, dispatch, geminiServerConfigured } = useLearningStore();
   const { voices, speak } = useTts(state.settings.ttsRate, state.settings.ttsVoiceName);
   const capability = detectSpeechCapability();
 
@@ -50,14 +46,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [confirmReset, setConfirmReset] = useState(false);
 
   const engineInfo = useMemo(
-    () => resolveActiveSpeechEngine(state.azureQuota, azureServerConfigured),
-    [state.azureQuota, azureServerConfigured]
+    () => resolveActiveSpeechEngine(state.geminiQuota, geminiServerConfigured),
+    [state.geminiQuota, geminiServerConfigured]
   );
 
   const usedPct = Math.min(
     100,
     Math.round(
-      (state.azureQuota.usedSeconds / Math.max(1, state.azureQuota.monthlyLimitSeconds)) * 100
+      (state.geminiQuota.usedRequestsToday /
+        Math.max(1, state.geminiQuota.dailyRequestLimit)) *
+        100
     )
   );
 
@@ -106,15 +104,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       maxWidthClass="sm:max-w-lg"
     >
       <div className="space-y-5 text-sm">
-        {/* Azure Strict Engine + 5h Auto-Failover Panel */}
+        {/* Gemini Audio Strict Engine + Auto-Failover Panel */}
         <div className="p-3.5 rounded-xl bg-blue-500/8 border border-blue-500/25 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="font-bold flex items-center gap-1.5 text-[var(--text-ink)]">
-              <KeyRound className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              Chấm phát âm khắt khe Azure (5h/tháng)
+              <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              Chấm phát âm khắt khe Google Gemini (Không cần thẻ)
             </div>
-            <Badge tone={engineInfo.engine === 'azure' ? 'blue' : 'jade'}>
-              {engineInfo.engine === 'azure' ? 'Đang chạy Azure' : 'Đang chạy Free'}
+            <Badge tone={engineInfo.engine === 'gemini' ? 'blue' : 'jade'}>
+              {engineInfo.engine === 'gemini' ? 'Đang chạy Gemini' : 'Đang chạy Free'}
             </Badge>
           </div>
 
@@ -122,15 +120,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             {engineInfo.reasonVi}
           </p>
 
-          {/* 5h Monthly Quota Bar */}
+          {/* Daily Free Quota Bar */}
           <div className="space-y-1.5 bg-[var(--bg-surface)] p-2.5 rounded-xl border border-[var(--border-ink)]">
             <div className="flex items-center justify-between text-xs font-semibold">
               <span>
-                Đã dùng: <strong>{formatRemainingTimeVi(state.azureQuota.usedSeconds)}</strong> / 5g
-                ({usedPct}%)
+                Đã dùng hôm nay: <strong>{state.geminiQuota.usedRequestsToday}</strong> /{' '}
+                {state.geminiQuota.dailyRequestLimit} lượt ({usedPct}%)
               </span>
               <span className="text-blue-700 dark:text-blue-300">
-                Còn: {formatRemainingTimeVi(engineInfo.remainingSeconds)}
+                Còn: {engineInfo.remainingRequests} lượt
               </span>
             </div>
             <div className="h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
@@ -144,7 +142,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1">
                 <RefreshCw className="w-3 h-3" />
-                Reset & tự về Azure: <strong>{engineInfo.resetDateVi}</strong> (còn{' '}
+                Reset & tự về Gemini lúc: <strong>{engineInfo.resetTimeVi}</strong> (còn{' '}
                 {engineInfo.resetCountdownVi})
               </span>
             </div>
@@ -156,28 +154,28 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               type="button"
               onClick={() =>
                 dispatch({
-                  type: 'UPDATE_AZURE_CONFIG',
+                  type: 'UPDATE_GEMINI_CONFIG',
                   patch: { enginePreference: 'auto' },
                 })
               }
               className={`py-2 px-2.5 rounded-lg text-xs font-bold border cursor-pointer ${
-                state.azureQuota.enginePreference === 'auto'
+                state.geminiQuota.enginePreference === 'auto'
                   ? 'bg-blue-600 text-white border-blue-600'
                   : 'bg-[var(--bg-surface)] border-[var(--border-ink)] text-[var(--text-muted)]'
               }`}
             >
-              Tự động: Azure 5h → Free
+              Tự động: Gemini → Free
             </button>
             <button
               type="button"
               onClick={() =>
                 dispatch({
-                  type: 'UPDATE_AZURE_CONFIG',
+                  type: 'UPDATE_GEMINI_CONFIG',
                   patch: { enginePreference: 'free_only' },
                 })
               }
               className={`py-2 px-2.5 rounded-lg text-xs font-bold border cursor-pointer ${
-                state.azureQuota.enginePreference === 'free_only'
+                state.geminiQuota.enginePreference === 'free_only'
                   ? 'bg-[var(--jade)] text-white border-[var(--jade)]'
                   : 'bg-[var(--bg-surface)] border-[var(--border-ink)] text-[var(--text-muted)]'
               }`}
@@ -186,66 +184,75 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </button>
           </div>
 
-          {/* Anchor Date + Server/BYOK Credentials */}
+          {/* Model + Daily Cap + API Key */}
           <div className="space-y-2 pt-1">
+            <select
+              value={state.geminiQuota.model}
+              onChange={(e) =>
+                dispatch({
+                  type: 'UPDATE_GEMINI_CONFIG',
+                  patch: { model: e.target.value as GeminiModelId },
+                })
+              }
+              className="w-full p-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-ink)] text-xs"
+            >
+              {GEMINI_MODELS.map((m) => (
+                <option key={m.value} value={m.value}>
+                  Model: {m.label}
+                </option>
+              ))}
+            </select>
+
             <div className="flex items-center justify-between gap-2 text-xs">
-              <label htmlFor="azure-anchor-date" className="font-semibold">
-                Ngày tạo Azure (Mốc reset 30 ngày):
+              <label htmlFor="gemini-daily-cap" className="font-semibold">
+                Giới hạn lượt Gemini/ngày:
               </label>
               <input
-                id="azure-anchor-date"
-                type="date"
-                value={state.azureQuota.cycleAnchorDate}
+                id="gemini-daily-cap"
+                type="number"
+                min={10}
+                max={1500}
+                value={state.geminiQuota.dailyRequestLimit}
                 onChange={(e) =>
                   dispatch({
-                    type: 'UPDATE_AZURE_CONFIG',
-                    patch: { cycleAnchorDate: e.target.value },
+                    type: 'UPDATE_GEMINI_CONFIG',
+                    patch: { dailyRequestLimit: Math.max(10, Number(e.target.value) || 250) },
                   })
                 }
-                className="px-2 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-ink)] text-xs"
+                className="w-24 px-2 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-ink)] text-xs text-right"
               />
             </div>
 
-            {azureServerConfigured ? (
+            {geminiServerConfigured ? (
               <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 p-2 rounded-lg">
-                Server Vercel đã gắn sẵn Azure Speech ({azureServerRegion}) — dùng chung tự động trên mọi máy.
+                Server Vercel đã gắn sẵn Gemini API Key — dùng chung tự động trên cả Điện thoại và Máy tính.
               </div>
             ) : (
               <div className="space-y-2">
                 <input
                   type="password"
-                  value={state.azureQuota.customKey}
+                  value={state.geminiQuota.customKey}
                   onChange={(e) =>
                     dispatch({
-                      type: 'UPDATE_AZURE_CONFIG',
+                      type: 'UPDATE_GEMINI_CONFIG',
                       patch: { customKey: e.target.value },
                     })
                   }
-                  placeholder="Dán Azure Speech Key (gói F0 miễn phí 5h/tháng)..."
+                  placeholder="Dán Gemini API Key (AIza...) — miễn phí, không cần thẻ..."
                   className="w-full px-3 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-ink)] text-xs focus:outline-none focus:border-blue-500"
                 />
-                <select
-                  value={state.azureQuota.customRegion}
-                  onChange={(e) =>
-                    dispatch({
-                      type: 'UPDATE_AZURE_CONFIG',
-                      patch: { customRegion: e.target.value },
-                    })
-                  }
-                  className="w-full p-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-ink)] text-xs"
-                >
-                  {AZURE_REGIONS.map((r) => (
-                    <option key={r.value} value={r.value}>
-                      Region: {r.label}
-                    </option>
-                  ))}
-                </select>
                 <p className="text-[11px] text-[var(--text-muted)] leading-snug">
-                  Cách lấy Key Free vĩnh viễn (5h/tháng): Vào <strong>portal.azure.com</strong> → tạo{' '}
-                  <strong>Speech Service</strong> chọn gói <strong>Free F0</strong> → mục{' '}
-                  <em>Keys and Endpoint</em> copy KEY 1 & Region dán vào đây (hoặc gắn vào Vercel Env
-                  Vars <code className="font-mono">AZURE_SPEECH_KEY</code> /{' '}
-                  <code className="font-mono">AZURE_SPEECH_REGION</code>).
+                  Cách lấy Key trong 30 giây (<strong>100% không cần thẻ ngân hàng</strong>): Mở{' '}
+                  <a
+                    href="https://aistudio.google.com/apikey"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-blue-600 dark:text-blue-400 underline font-semibold"
+                  >
+                    aistudio.google.com/apikey
+                  </a>{' '}
+                  → đăng nhập Gmail → bấm <strong>Create API Key</strong> rồi dán vào đây (hoặc gắn vào
+                  Vercel Env Var <code className="font-mono">GEMINI_API_KEY</code> để dùng chung cho mọi thiết bị).
                 </p>
               </div>
             )}
@@ -372,7 +379,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               {capability.speechRecognitionSupported ? 'Sẵn sàng' : 'Chế độ tự đọc'}
             </Badge>
             <Badge tone={capability.mediaRecorderSupported ? 'jade' : 'amber'}>
-              Ghi âm Azure WAV: {capability.mediaRecorderSupported ? 'Sẵn sàng' : 'Hạn chế'}
+              Ghi âm Gemini WAV: {capability.mediaRecorderSupported ? 'Sẵn sàng' : 'Hạn chế'}
             </Badge>
             <Badge tone={capability.speechSynthesisSupported ? 'jade' : 'amber'}>
               Đọc mẫu TTS: {capability.speechSynthesisSupported ? 'Sẵn sàng' : 'Hạn chế'}

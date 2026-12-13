@@ -42,7 +42,6 @@ describe('azurePronunciationMapper', () => {
     };
 
     const res = mapAzureToPronunciationResult(resp, tokens);
-    expect(res.engineUsed).toBe('azure');
     expect(res.nativeScore).toBeGreaterThanOrEqual(92);
     expect(res.wrongWords).toHaveLength(0);
   });

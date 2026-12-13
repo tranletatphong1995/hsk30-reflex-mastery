@@ -23,7 +23,6 @@ import type {
 import { LEARNING_RULES } from '../../config/appConfig';
 import { lookupVocabAcrossLoaded } from '../../data/curriculumLoader';
 import { canAdvanceSentence, getScaffoldingState } from '../../modules/srs';
-import { formatRemainingTimeVi } from '../../modules/speech';
 import { getNextUnresolvedRemediation } from '../../modules/exam';
 import {
   useKeyboardShortcuts,
@@ -195,6 +194,7 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
     stopListening,
   } = usePronunciation({
     targetChinese: activeSentence.chinese,
+    targetPinyin: activeSentence.pinyin,
     tokens: activeSentence.tokens,
     autoLoop: state.settings.autoLoopMic,
     isTtsSpeaking: isSpeaking,
@@ -305,21 +305,24 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
             onClick={onOpenSettings}
             title={engineResolution.reasonVi}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-              engineResolution.engine === 'azure'
+              engineResolution.engine === 'gemini'
                 ? 'bg-blue-500/12 text-blue-700 dark:text-blue-300 border-blue-500/30'
                 : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25'
             }`}
           >
-            {engineResolution.engine === 'azure' ? (
+            {engineResolution.engine === 'gemini' ? (
               <span>
-                Azure Khắt Khe • Còn {formatRemainingTimeVi(engineResolution.remainingSeconds)}/5g
+                Gemini Khắt Khe • Còn {engineResolution.remainingRequests}/
+                {state.geminiQuota.dailyRequestLimit} lượt
               </span>
-            ) : engineResolution.hasCredentials && state.azureQuota.exhaustedUntilReset ? (
+            ) : engineResolution.isRpmCooldown ? (
+              <span>Tạm Free • Về Gemini sau {engineResolution.rpmRemainingSec}s</span>
+            ) : engineResolution.hasCredentials && state.geminiQuota.dailyExhausted ? (
               <span>
-                Tự chuyển Free • Mở lại Azure sau {engineResolution.resetCountdownVi}
+                Tự chuyển Free • Reset Gemini sau {engineResolution.resetCountdownVi}
               </span>
             ) : (
-              <span>Chế độ Free • Bật Azure 5g/tháng</span>
+              <span>Chế độ Free • Bật Gemini (Không cần thẻ)</span>
             )}
           </button>
 
@@ -574,7 +577,7 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
                 size="lg"
                 disabled={isAssessing}
                 onClick={
-                  engineResolution.engine === 'azure' || capability.speechRecognitionSupported
+                  engineResolution.engine === 'gemini' || capability.speechRecognitionSupported
                     ? toggleListening
                     : handleManualPracticeRep
                 }
@@ -582,17 +585,17 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
                 {isAssessing ? (
                   <>
                     <RotateCw className="w-5 h-5 animate-spin" />
-                    Đang chấm Azure...
+                    Đang chấm Gemini...
                   </>
                 ) : isListening ? (
                   <>
                     <MicOff className="w-5 h-5" />
                     Dừng nghe
                   </>
-                ) : engineResolution.engine === 'azure' ? (
+                ) : engineResolution.engine === 'gemini' ? (
                   <>
                     <Mic className="w-5 h-5" />
-                    Đọc & Chấm Azure
+                    Đọc & Chấm Gemini
                   </>
                 ) : capability.speechRecognitionSupported ? (
                   <>

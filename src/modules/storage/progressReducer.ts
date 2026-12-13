@@ -1,6 +1,6 @@
 import type {
-  AzureQuotaState,
   ExamResult,
+  GeminiQuotaState,
   HskLevel,
   SentenceProgress,
   UserProgressState,
@@ -8,11 +8,11 @@ import type {
 } from '../../types';
 import { LEARNING_RULES } from '../../config/appConfig';
 import {
-  computeCycleWindow,
-  markAzureExhaustedByServer,
-  reconcileQuotaCycle,
-  recordAzureUsage,
-} from '../speech/azureQuotaManager';
+  markGeminiDailyExhausted,
+  markGeminiRpmCooldown,
+  reconcileGeminiQuota,
+  recordGeminiUsage,
+} from '../speech/geminiQuotaManager';
 import { buildWaveReviewGate } from '../srs';
 import {
   createRemediationQueue,
@@ -88,10 +88,11 @@ export type ProgressAction =
       sentenceId: string;
     }
   | { type: 'UPDATE_SETTINGS'; patch: Partial<UserSettings> }
-  | { type: 'RECONCILE_AZURE_QUOTA'; nowMs?: number }
-  | { type: 'RECORD_AZURE_USAGE'; audioSeconds: number; nowMs?: number }
-  | { type: 'MARK_AZURE_EXHAUSTED'; nowMs?: number }
-  | { type: 'UPDATE_AZURE_CONFIG'; patch: Partial<AzureQuotaState> }
+  | { type: 'RECONCILE_GEMINI_QUOTA'; nowMs?: number }
+  | { type: 'RECORD_GEMINI_USAGE'; audioSeconds: number; nowMs?: number }
+  | { type: 'MARK_GEMINI_DAILY_EXHAUSTED'; nowMs?: number }
+  | { type: 'MARK_GEMINI_RPM_COOLDOWN'; retryAfterSec?: number; nowMs?: number }
+  | { type: 'UPDATE_GEMINI_CONFIG'; patch: Partial<GeminiQuotaState> }
   | { type: 'IMPORT_STATE'; state: UserProgressState }
   | { type: 'RESET_ALL' };
 
@@ -550,44 +551,51 @@ export function progressReducer(
       };
     }
 
-    case 'RECONCILE_AZURE_QUOTA': {
-      const nextQuota = reconcileQuotaCycle(state.azureQuota, action.nowMs);
-      if (nextQuota === state.azureQuota) return state;
+    case 'RECONCILE_GEMINI_QUOTA': {
+      const nextQuota = reconcileGeminiQuota(state.geminiQuota, action.nowMs);
+      if (nextQuota === state.geminiQuota) return state;
       return {
         ...state,
-        azureQuota: nextQuota,
+        geminiQuota: nextQuota,
       };
     }
 
-    case 'RECORD_AZURE_USAGE': {
+    case 'RECORD_GEMINI_USAGE': {
       return {
         ...state,
-        azureQuota: recordAzureUsage(state.azureQuota, action.audioSeconds, action.nowMs),
+        geminiQuota: recordGeminiUsage(state.geminiQuota, action.audioSeconds, action.nowMs),
       };
     }
 
-    case 'MARK_AZURE_EXHAUSTED': {
+    case 'MARK_GEMINI_DAILY_EXHAUSTED': {
       return {
         ...state,
-        azureQuota: markAzureExhaustedByServer(state.azureQuota, action.nowMs),
+        geminiQuota: markGeminiDailyExhausted(state.geminiQuota, action.nowMs),
       };
     }
 
-    case 'UPDATE_AZURE_CONFIG': {
-      const merged: AzureQuotaState = {
-        ...state.azureQuota,
+    case 'MARK_GEMINI_RPM_COOLDOWN': {
+      return {
+        ...state,
+        geminiQuota: markGeminiRpmCooldown(
+          state.geminiQuota,
+          action.retryAfterSec ?? 60,
+          action.nowMs
+        ),
+      };
+    }
+
+    case 'UPDATE_GEMINI_CONFIG': {
+      const merged: GeminiQuotaState = {
+        ...state.geminiQuota,
         ...action.patch,
       };
-      if (action.patch.cycleAnchorDate) {
-        const { cycleStartAt, nextResetAt } = computeCycleWindow(action.patch.cycleAnchorDate);
-        merged.cycleStartAt = cycleStartAt;
-        merged.nextResetAt = nextResetAt;
-        merged.exhaustedUntilReset = merged.usedSeconds >= merged.monthlyLimitSeconds;
-        merged.exhaustedReason = merged.exhaustedUntilReset ? 'local_5h_cap' : undefined;
+      if (typeof action.patch.dailyRequestLimit === 'number') {
+        merged.dailyExhausted = merged.usedRequestsToday >= Math.max(1, merged.dailyRequestLimit);
       }
       return {
         ...state,
-        azureQuota: merged,
+        geminiQuota: reconcileGeminiQuota(merged),
       };
     }
 

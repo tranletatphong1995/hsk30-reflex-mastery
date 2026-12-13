@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PronunciationResult, SentenceToken, SpeechCapability } from '../types';
 import {
-  assessWithAzure,
+  assessWithGemini,
   AudioMeter,
   detectSpeechCapability,
   evaluatePronunciation,
-  mapAzureToPronunciationResult,
+  mapGeminiToPronunciationResult,
   resolveActiveSpeechEngine,
   stopSpeaking,
   WavSpeechRecorder,
@@ -15,6 +15,7 @@ import { useLearningStore } from './useLearningStore';
 
 export interface UsePronunciationOptions {
   targetChinese: string;
+  targetPinyin?: string;
   tokens: SentenceToken[];
   autoLoop: boolean;
   isTtsSpeaking: boolean;
@@ -23,12 +24,13 @@ export interface UsePronunciationOptions {
 
 export function usePronunciation({
   targetChinese,
+  targetPinyin = '',
   tokens,
   autoLoop,
   isTtsSpeaking,
   onEvaluated,
 }: UsePronunciationOptions) {
-  const { state, dispatch, azureServerConfigured } = useLearningStore();
+  const { state, dispatch, geminiServerConfigured } = useLearningStore();
 
   const [isListening, setIsListening] = useState(false);
   const [isAssessing, setIsAssessing] = useState(false);
@@ -46,28 +48,30 @@ export function usePronunciation({
   const activeSessionRef = useRef(false);
 
   const engineResolution = useMemo(
-    () => resolveActiveSpeechEngine(state.azureQuota, azureServerConfigured),
-    [state.azureQuota, azureServerConfigured]
+    () => resolveActiveSpeechEngine(state.geminiQuota, geminiServerConfigured),
+    [state.geminiQuota, geminiServerConfigured]
   );
 
   const latestOptionsRef = useRef({
     targetChinese,
+    targetPinyin,
     tokens,
     autoLoop,
     isTtsSpeaking,
     onEvaluated,
-    azureQuota: state.azureQuota,
-    azureServerConfigured,
+    geminiQuota: state.geminiQuota,
+    geminiServerConfigured,
   });
 
   latestOptionsRef.current = {
     targetChinese,
+    targetPinyin,
     tokens,
     autoLoop,
     isTtsSpeaking,
     onEvaluated,
-    azureQuota: state.azureQuota,
-    azureServerConfigured,
+    geminiQuota: state.geminiQuota,
+    geminiServerConfigured,
   };
 
   const clearAutoTimer = useCallback(() => {
@@ -112,11 +116,10 @@ export function usePronunciation({
     setMicError(null);
     setInterimTranscript('');
 
-    // Always re-evaluate engine resolution dynamically (so reset timestamp triggers Azure automatically!)
-    dispatch({ type: 'RECONCILE_AZURE_QUOTA' });
-    const resolved = resolveActiveSpeechEngine(opts.azureQuota, opts.azureServerConfigured);
+    dispatch({ type: 'RECONCILE_GEMINI_QUOTA' });
+    const resolved = resolveActiveSpeechEngine(opts.geminiQuota, opts.geminiServerConfigured);
 
-    if (resolved.engine === 'azure') {
+    if (resolved.engine === 'gemini') {
       if (!wavRecorderRef.current) wavRecorderRef.current = new WavSpeechRecorder();
       activeSessionRef.current = true;
 
@@ -129,30 +132,47 @@ export function usePronunciation({
           setIsAssessing(true);
 
           const cur = latestOptionsRef.current;
-          const outcome = await assessWithAzure({
+          const outcome = await assessWithGemini({
             wavBuffer,
             referenceText: cur.targetChinese,
-            customKey: cur.azureQuota.customKey,
-            customRegion: cur.azureQuota.customRegion,
+            referencePinyin: cur.targetPinyin,
+            customKey: cur.geminiQuota.customKey,
+            model: cur.geminiQuota.model,
           });
           setIsAssessing(false);
 
           if (outcome.status === 'ok') {
             dispatch({
-              type: 'RECORD_AZURE_USAGE',
+              type: 'RECORD_GEMINI_USAGE',
               audioSeconds: outcome.billedSeconds || durationSeconds,
             });
-            const mapped = mapAzureToPronunciationResult(outcome.azureData, cur.tokens);
+            const mapped = mapGeminiToPronunciationResult(
+              outcome.geminiData,
+              cur.targetChinese,
+              cur.tokens
+            );
             setLastResult(mapped);
             cur.onEvaluated(mapped);
             scheduleAutoNext(startOnce);
             return;
           }
 
-          if (outcome.status === 'quota_exceeded') {
-            dispatch({ type: 'MARK_AZURE_EXHAUSTED' });
+          if (outcome.status === 'daily_quota_exceeded') {
+            dispatch({ type: 'MARK_GEMINI_DAILY_EXHAUSTED' });
             setFailoverNotice(
-              `Đã dùng hết 5 giờ Azure trong chu kỳ này — Hệ thống đã tự động chuyển sang chế độ Free và sẽ tự quay lại Azure vào ${resolved.resetDateVi}.`
+              `Đã dùng hết hạn mức Gemini miễn phí hôm nay — Hệ thống đã tự chuyển sang chế độ Free và sẽ tự quay lại Gemini lúc ${resolved.resetTimeVi} (00:00 giờ PT).`
+            );
+            activeSessionRef.current = false;
+            return;
+          }
+
+          if (outcome.status === 'minute_rate_limited') {
+            dispatch({
+              type: 'MARK_GEMINI_RPM_COOLDOWN',
+              retryAfterSec: outcome.retryAfterSec,
+            });
+            setFailoverNotice(
+              `Gemini tạm chạm giới hạn lượt/phút — Tự chuyển sang Free ${outcome.retryAfterSec} giây rồi sẽ tự quay lại Gemini!`
             );
             activeSessionRef.current = false;
             return;
@@ -182,7 +202,7 @@ export function usePronunciation({
 
     if (!capability.speechRecognitionSupported) {
       setMicError(
-        'Trình duyệt này chưa hỗ trợ SpeechRecognition zh-CN. Hãy dùng Chrome/Edge/Safari mới nhất, hoặc gắn Azure Key trong Cài đặt, hoặc bấm "+1 tự đọc".'
+        'Trình duyệt này chưa hỗ trợ SpeechRecognition zh-CN. Hãy dùng Chrome/Edge/Safari mới nhất, hoặc gắn Gemini API Key miễn phí trong Cài đặt, hoặc bấm "+1 tự đọc".'
       );
       return;
     }
@@ -200,9 +220,9 @@ export function usePronunciation({
         setVolumeBars(new Array(12).fill(0.15));
 
         const cur = latestOptionsRef.current;
-        const result = {
+        const result: PronunciationResult = {
           ...evaluatePronunciation(cur.targetChinese, cur.tokens, alts, metrics),
-          engineUsed: 'free' as const,
+          engineUsed: 'free',
         };
         setLastResult(result);
         cur.onEvaluated(result);
@@ -237,8 +257,7 @@ export function usePronunciation({
 
   const toggleListening = useCallback(() => {
     if (isListening) {
-      // In Azure mode, stopping recording triggers audio decoding & assessment cleanly
-      if (engineResolution.engine === 'azure') {
+      if (engineResolution.engine === 'gemini') {
         activeSessionRef.current = false;
         clearAutoTimer();
         wavRecorderRef.current?.stop();
@@ -259,7 +278,6 @@ export function usePronunciation({
     stopListening,
   ]);
 
-  // Stop listening when TTS starts or sentence changes
   useEffect(() => {
     if (isTtsSpeaking && (isListening || activeSessionRef.current)) {
       stopListening();

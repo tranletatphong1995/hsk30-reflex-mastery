@@ -56,6 +56,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({
     stopListening,
   } = usePronunciation({
     targetChinese: question?.targetChinese || '',
+    targetPinyin: sourceSentence?.pinyin || '',
     tokens: sourceSentence?.tokens || [],
     autoLoop: false,
     isTtsSpeaking: false,
@@ -176,7 +177,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({
                 onClick={handleSpeakQuestion}
               >
                 {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-                {isAssessing ? 'Đang chấm Azure...' : isListening ? 'Dừng nghe' : 'Bấm để đọc câu thi'}
+                {isAssessing ? 'Đang chấm Gemini...' : isListening ? 'Dừng nghe' : 'Bấm để đọc câu thi'}
               </Button>
               <Button
                 variant="outline"

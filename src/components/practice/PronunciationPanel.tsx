@@ -22,7 +22,7 @@ export const PronunciationPanel: React.FC<PronunciationPanelProps> = ({
     return (
       <Card padding="sm" className="bg-blue-500/8 border-blue-500/25">
         <div className="text-xs sm:text-sm text-center font-semibold text-blue-700 dark:text-blue-300 animate-pulse">
-          Đang gửi âm thanh 16kHz tới Azure Speech để chấm từng âm vị & thanh điệu...
+          Đang gửi âm thanh tới Gemini AI để nghe và chấm khắt khe từng thanh điệu...
         </div>
       </Card>
     );
@@ -82,8 +82,8 @@ export const PronunciationPanel: React.FC<PronunciationPanelProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 flex-wrap">
-          <Badge tone={result.engineUsed === 'azure' ? 'blue' : 'neutral'}>
-            {result.engineUsed === 'azure' ? 'Azure Khắt Khe' : 'Web Speech Free'}
+          <Badge tone={result.engineUsed === 'gemini' ? 'blue' : 'neutral'}>
+            {result.engineUsed === 'gemini' ? 'Gemini AI Khắt Khe' : 'Web Speech Free'}
           </Badge>
           <Badge tone={scoreTone}>
             {result.nativeScore >= 85

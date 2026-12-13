@@ -2,9 +2,11 @@ import type { SentenceToken } from './curriculum';
 
 export type PhonemeStatus = 'correct' | 'tone_error' | 'near_phonetic' | 'wrong' | 'missing';
 
-export type SpeechEngineMode = 'azure' | 'free';
+export type SpeechEngineMode = 'gemini' | 'free';
 
 export type EnginePreference = 'auto' | 'free_only';
+
+export type GeminiModelId = 'gemini-2.5-flash' | 'gemini-2.5-flash-lite';
 
 export interface PhonemeDetail {
   phoneme: string;

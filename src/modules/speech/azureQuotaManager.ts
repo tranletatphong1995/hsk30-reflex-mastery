@@ -1,4 +1,17 @@
-import type { AzureQuotaState, SpeechEngineMode } from '../../types';
+export interface AzureQuotaState {
+  enginePreference: 'auto' | 'free_only';
+  customKey: string;
+  customRegion: string;
+  monthlyLimitSeconds: number;
+  cycleAnchorDate: string;
+  cycleStartAt: number;
+  nextResetAt: number;
+  usedSeconds: number;
+  exhaustedUntilReset: boolean;
+  exhaustedReason?: 'local_5h_cap' | 'azure_quota_http';
+}
+
+export type LegacyAzureEngineMode = 'azure' | 'free';
 
 export const AZURE_FREE_LIMIT_SECONDS = 5 * 60 * 60; // 18,000 seconds = 5 hours/month
 
@@ -171,7 +184,7 @@ export function formatResetDateVi(nextResetAt: number): string {
 }
 
 export interface EngineResolution {
-  engine: SpeechEngineMode;
+  engine: LegacyAzureEngineMode;
   reconciledQuota: AzureQuotaState;
   hasCredentials: boolean;
   remainingSeconds: number;

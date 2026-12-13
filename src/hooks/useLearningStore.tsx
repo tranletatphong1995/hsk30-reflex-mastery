@@ -1,12 +1,12 @@
 import React, { createContext, useContext, useEffect, useReducer, useState } from 'react';
-import type { HskLevel, LevelDataset, UserProgressState } from '../types';
+import type { GeminiModelId, HskLevel, LevelDataset, UserProgressState } from '../types';
 import {
   loadProgressState,
   progressReducer,
   saveProgressState,
   type ProgressAction,
 } from '../modules/storage';
-import { checkAzureServerStatus } from '../modules/speech';
+import { checkGeminiServerStatus } from '../modules/speech';
 import { loadLevelDataset } from '../data/curriculumLoader';
 
 interface LearningStoreContextValue {
@@ -17,8 +17,8 @@ interface LearningStoreContextValue {
   datasetError: string | null;
   allLoadedDatasets: Partial<Record<HskLevel, LevelDataset>>;
   ensureLevelLoaded: (level: HskLevel) => Promise<LevelDataset>;
-  azureServerConfigured: boolean;
-  azureServerRegion: string | null;
+  geminiServerConfigured: boolean;
+  geminiDefaultModel: GeminiModelId;
 }
 
 const LearningStoreContext = createContext<LearningStoreContextValue | null>(null);
@@ -30,25 +30,33 @@ export const LearningStoreProvider: React.FC<{ children: React.ReactNode }> = ({
   const [loadedDatasets, setLoadedDatasets] = useState<Partial<Record<HskLevel, LevelDataset>>>({});
   const [loadingLevel, setLoadingLevel] = useState<boolean>(true);
   const [datasetError, setDatasetError] = useState<string | null>(null);
-  const [azureServerConfigured, setAzureServerConfigured] = useState(false);
-  const [azureServerRegion, setAzureServerRegion] = useState<string | null>(null);
+  const [geminiServerConfigured, setGeminiServerConfigured] = useState(false);
+  const [geminiDefaultModel, setGeminiDefaultModel] = useState<GeminiModelId>('gemini-2.5-flash');
 
   // Persist progress state on every change
   useEffect(() => {
     saveProgressState(state);
   }, [state]);
 
-  // Reconcile Azure quota cycle on mount & whenever tab returns to foreground
+  // Reconcile Gemini daily quota & RPM cooldown on mount, focus, and timer
   useEffect(() => {
-    dispatch({ type: 'RECONCILE_AZURE_QUOTA' });
-    checkAzureServerStatus().then((status) => {
-      setAzureServerConfigured(status.serverConfigured);
-      setAzureServerRegion(status.region);
+    dispatch({ type: 'RECONCILE_GEMINI_QUOTA' });
+    checkGeminiServerStatus().then((status) => {
+      setGeminiServerConfigured(status.serverConfigured);
+      setGeminiDefaultModel(status.defaultModel);
     });
 
-    const onFocus = () => dispatch({ type: 'RECONCILE_AZURE_QUOTA' });
+    const onFocus = () => dispatch({ type: 'RECONCILE_GEMINI_QUOTA' });
     window.addEventListener('focus', onFocus);
-    return () => window.removeEventListener('focus', onFocus);
+
+    const interval = window.setInterval(() => {
+      dispatch({ type: 'RECONCILE_GEMINI_QUOTA' });
+    }, 15000);
+
+    return () => {
+      window.removeEventListener('focus', onFocus);
+      window.clearInterval(interval);
+    };
   }, []);
 
   // Apply Dark Ink mode class on <html>
@@ -100,8 +108,8 @@ export const LearningStoreProvider: React.FC<{ children: React.ReactNode }> = ({
         datasetError,
         allLoadedDatasets: loadedDatasets,
         ensureLevelLoaded,
-        azureServerConfigured,
-        azureServerRegion,
+        geminiServerConfigured,
+        geminiDefaultModel,
       }}
     >
       {children}

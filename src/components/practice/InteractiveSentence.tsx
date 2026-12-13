@@ -59,13 +59,13 @@ export const InteractiveSentence: React.FC<InteractiveSentenceProps> = ({
   }
 
   return (
-    <div className="flex flex-wrap items-end justify-center gap-x-2 gap-y-3 py-3 select-none">
+    <div className="flex flex-wrap items-end justify-center gap-x-1.5 gap-y-2 py-1.5 sm:gap-x-2 sm:gap-y-3 sm:py-3 select-none">
       {tokens.map((tok, idx) => {
         if (tok.isPunctuation) {
           return (
             <span
               key={`p-${idx}`}
-              className="font-hanzi text-2xl sm:text-4xl font-medium text-[var(--text-muted)] pb-1"
+              className="font-hanzi text-2xl sm:text-4xl font-medium text-[var(--text-muted)] pb-0.5 sm:pb-1"
             >
               {tok.text}
             </span>
@@ -87,18 +87,18 @@ export const InteractiveSentence: React.FC<InteractiveSentenceProps> = ({
                 ? `${tok.text}: ${tok.meaningVi} (Bấm để xem cách viết & nghĩa)`
                 : `Bấm để xem cách viết & nghĩa "${tok.text}"`
             }
-            className={`group flex flex-col items-center px-1.5 py-1 rounded-xl transition-all hover:bg-[var(--bg-subtle)] cursor-pointer ${statusClass}`}
+            className={`group flex flex-col items-center px-1 sm:px-1.5 py-0.5 sm:py-1 rounded-xl transition-all hover:bg-[var(--bg-subtle)] cursor-pointer ${statusClass}`}
           >
             {showPinyin && (
               <span
-                className={`text-xs sm:text-sm font-semibold tracking-wide mb-0.5 transition-opacity ${toneColor}`}
+                className={`text-[11px] sm:text-sm font-semibold tracking-wide mb-0.5 transition-opacity ${toneColor}`}
                 style={{ opacity: pinyinOpacity }}
               >
                 {tok.pinyin}
               </span>
             )}
             <span
-              className={`font-hanzi text-3xl sm:text-5xl font-semibold leading-tight tracking-wide ${
+              className={`font-hanzi text-[28px] sm:text-5xl font-semibold leading-tight tracking-wide ${
                 tok.isTargetWord && !fb
                   ? 'underline decoration-[#C83E2B]/35 decoration-2 underline-offset-4'
                   : ''

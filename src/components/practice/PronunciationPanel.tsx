@@ -1,5 +1,5 @@
-import React from 'react';
-import { AlertTriangle, CheckCircle2, Volume2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, Volume2 } from 'lucide-react';
 import type { PronunciationResult } from '../../types';
 import { Badge, Card } from '../ui';
 import { ToneContourChart } from './ToneContourChart';
@@ -19,6 +19,7 @@ export const PronunciationPanel: React.FC<PronunciationPanelProps> = ({
   isAssessing = false,
   onSpeakWord,
 }) => {
+  const [showDetails, setShowDetails] = useState(true);
   if (isAssessing) {
     return (
       <Card padding="sm" className="bg-blue-500/8 border-blue-500/25">
@@ -62,8 +63,12 @@ export const PronunciationPanel: React.FC<PronunciationPanelProps> = ({
       ? 'bg-amber-500'
       : 'bg-red-500';
 
+  const hasExtraDetails =
+    result.wrongWords.length > 0 ||
+    Boolean(result.pitchContour && result.pitchContour.syllables.length > 0);
+
   return (
-    <Card padding="sm" className="space-y-3 border-[var(--border-ink)]">
+    <Card padding="sm" className="space-y-2.5 sm:space-y-3 border-[var(--border-ink)]">
       {/* Top Native % Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
@@ -93,6 +98,23 @@ export const PronunciationPanel: React.FC<PronunciationPanelProps> = ({
               ? 'Khá tốt'
               : 'Cần sửa phát âm'}
           </Badge>
+          {hasExtraDetails && (
+            <button
+              type="button"
+              onClick={() => setShowDetails((v) => !v)}
+              className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:text-[var(--text-ink)] border border-[var(--border-ink)] cursor-pointer"
+            >
+              {showDetails ? (
+                <>
+                  Thu gọn <ChevronUp className="w-3 h-3" />
+                </>
+              ) : (
+                <>
+                  Chi tiết <ChevronDown className="w-3 h-3" />
+                </>
+              )}
+            </button>
+          )}
         </div>
       </div>
 
@@ -131,7 +153,7 @@ export const PronunciationPanel: React.FC<PronunciationPanelProps> = ({
       </p>
 
       {/* Specific Wrong Words List */}
-      {result.wrongWords.length > 0 && (
+      {showDetails && result.wrongWords.length > 0 && (
         <div className="space-y-1.5 pt-1 border-t border-[var(--border-ink)]">
           <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
             Chi tiết từ đọc chưa chuẩn ({result.wrongWords.length} từ):
@@ -185,7 +207,7 @@ export const PronunciationPanel: React.FC<PronunciationPanelProps> = ({
       )}
 
       {/* 4-Tone Pitch Contour Comparison Chart */}
-      {result.pitchContour && result.pitchContour.syllables.length > 0 && (
+      {showDetails && result.pitchContour && result.pitchContour.syllables.length > 0 && (
         <ToneContourChart analysis={result.pitchContour} onSpeakWord={onSpeakWord} />
       )}
     </Card>

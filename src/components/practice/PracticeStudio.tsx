@@ -3,6 +3,8 @@ import {
   ArrowRight,
   BookOpenCheck,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Eye,
   GraduationCap,
   HelpCircle,
@@ -126,6 +128,7 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
   const [microFlashClearedAtRep, setMicroFlashClearedAtRep] = useState<number>(-1);
   const [remediationWritingOpen, setRemediationWritingOpen] = useState(false);
   const [waveWritingOpen, setWaveWritingOpen] = useState(false);
+  const [showMobileGrammar, setShowMobileGrammar] = useState(false);
 
   useEffect(() => {
     setMicroFlashClearedAtRep(-1);
@@ -284,9 +287,9 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 sm:space-y-4 pb-24 lg:pb-0">
       {/* Top Context Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
         <div className="flex items-center gap-2 flex-wrap">
           <Badge tone="cinnabar">
             HSK {dataset.level} • Bài {activeSentence.unit}: {activeSentence.unitTitle}
@@ -389,9 +392,52 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
       )}
 
       {/* Main Learning Card */}
-      <Card padding="lg" className="space-y-5">
-        {/* Progress Ring + Scaffolding Stage */}
-        <div className="flex items-center justify-between gap-4 pb-4 border-b border-[var(--border-ink)]">
+      <Card padding="none" className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-5">
+        {/* Mobile Slim Progress Strip */}
+        <div className="sm:hidden space-y-2 pb-2.5 border-b border-[var(--border-ink)]">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span
+                className={`px-2 py-0.5 rounded-lg text-xs font-extrabold text-white shrink-0 ${
+                  completedReps >= targetReps
+                    ? 'bg-[var(--jade)]'
+                    : scaffolding.showPinyin
+                    ? 'bg-[var(--cinnabar)]'
+                    : 'bg-[var(--amber)]'
+                }`}
+              >
+                {completedReps}/{targetReps}
+              </span>
+              <span className="text-xs font-bold text-[var(--text-ink)] truncate">
+                {isRemediationMode
+                  ? 'Vá lỗ hổng (Không Pinyin)'
+                  : isWaveMode
+                  ? `${activeWaveTask?.labelVi}`
+                  : scaffolding.phaseLabelVi}
+              </span>
+            </div>
+            <span className="text-xs font-extrabold text-[var(--jade)] shrink-0">
+              TB: {sentenceProgress?.scoreCount ? `${sentenceProgress.avgNativeScore}%` : '--'}
+            </span>
+          </div>
+          <div className="h-1.5 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
+            <div
+              className={`h-full transition-all duration-300 ${
+                completedReps >= targetReps
+                  ? 'bg-[var(--jade)]'
+                  : scaffolding.showPinyin
+                  ? 'bg-[var(--cinnabar)]'
+                  : 'bg-[var(--amber)]'
+              }`}
+              style={{
+                width: `${Math.min(100, Math.round((completedReps / Math.max(1, targetReps)) * 100))}%`,
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Desktop/Tablet Progress Ring + Scaffolding Stage */}
+        <div className="hidden sm:flex items-center justify-between gap-4 pb-4 border-b border-[var(--border-ink)]">
           <div className="flex items-center gap-3.5 min-w-0">
             <ProgressRing
               value={completedReps}
@@ -408,7 +454,7 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
               sublabel="lần đọc"
             />
             <div className="min-w-0 space-y-1">
-              <div className="text-xs sm:text-sm font-extrabold text-[var(--text-ink)]">
+              <div className="text-sm font-extrabold text-[var(--text-ink)]">
                 {isRemediationMode
                   ? 'Chế độ Vá lỗ hổng (Không Pinyin)'
                   : isWaveMode
@@ -425,7 +471,7 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
             </div>
           </div>
 
-          <div className="hidden sm:flex flex-col items-end text-right shrink-0">
+          <div className="flex flex-col items-end text-right shrink-0">
             <div className="text-[11px] font-semibold text-[var(--text-muted)]">
               Điểm bản xứ TB
             </div>
@@ -436,10 +482,10 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
         </div>
 
         {/* Interactive Chinese Sentence (Tap any word for stroke + meaning) */}
-        <div className="space-y-2">
-          <div className="text-[11px] text-center text-[var(--text-muted)] flex items-center justify-center gap-1">
-            <HelpCircle className="w-3.5 h-3.5" />
-            Chạm vào bất kỳ từ chữ Hán nào để xem cách viết & nghĩa
+        <div className="space-y-1">
+          <div className="text-[10px] sm:text-[11px] text-center text-[var(--text-muted)] flex items-center justify-center gap-1">
+            <HelpCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            Chạm vào từ chữ Hán bất kỳ để xem cách viết & nghĩa
           </div>
 
           <InteractiveSentence
@@ -464,14 +510,14 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
         )}
 
         {/* Vietnamese Meaning & Grammar Anchor */}
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-[var(--bg-subtle)]/80 border border-[var(--border-ink)] space-y-2">
+        <div className="p-2.5 sm:p-4 rounded-2xl bg-[var(--bg-subtle)]/80 border border-[var(--border-ink)] space-y-1.5 sm:space-y-2">
           {scaffolding.showFullMeaning || meaningRevealedLate ? (
             <>
               <div className="text-sm sm:text-base font-bold text-[var(--text-ink)] text-center">
                 {activeSentence.vietnamese}
               </div>
               {scaffolding.showLiteralHint && activeSentence.literalHint && (
-                <div className="text-xs text-[var(--text-muted)] text-center">
+                <div className="hidden sm:block text-xs text-[var(--text-muted)] text-center">
                   Nghĩa từng từ: <em>{activeSentence.literalHint}</em>
                 </div>
               )}
@@ -493,50 +539,43 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
           )}
 
           {grammarPoint && (
-            <div className="pt-2 border-t border-[var(--border-ink)] flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div>
-                <span className="font-bold text-[var(--cinnabar)]">Ngữ pháp: </span>
-                <span className="font-semibold">{grammarPoint.title}</span>
-                <span className="text-[var(--text-muted)]"> ({grammarPoint.pattern})</span>
+            <div className="pt-1.5 sm:pt-2 border-t border-[var(--border-ink)] text-xs">
+              <button
+                type="button"
+                onClick={() => setShowMobileGrammar((v) => !v)}
+                className="sm:hidden w-full flex items-center justify-between gap-2 text-left font-semibold cursor-pointer"
+              >
+                <span className="truncate">
+                  <span className="font-bold text-[var(--cinnabar)]">Ngữ pháp: </span>
+                  {grammarPoint.title}
+                </span>
+                {showMobileGrammar ? (
+                  <ChevronUp className="w-3.5 h-3.5 shrink-0 text-[var(--text-muted)]" />
+                ) : (
+                  <ChevronDown className="w-3.5 h-3.5 shrink-0 text-[var(--text-muted)]" />
+                )}
+              </button>
+
+              <div
+                className={`${
+                  showMobileGrammar ? 'flex' : 'hidden'
+                } sm:flex flex-wrap items-center justify-between gap-1.5 mt-1 sm:mt-0`}
+              >
+                <div>
+                  <span className="hidden sm:inline font-bold text-[var(--cinnabar)]">Ngữ pháp: </span>
+                  <span className="hidden sm:inline font-semibold">{grammarPoint.title} </span>
+                  <span className="text-[var(--text-muted)]">({grammarPoint.pattern})</span>
+                </div>
+                {activeSentence.grammarNote && (
+                  <span className="text-[var(--text-muted)]">{activeSentence.grammarNote}</span>
+                )}
               </div>
-              {activeSentence.grammarNote && (
-                <span className="text-[var(--text-muted)]">{activeSentence.grammarNote}</span>
-              )}
             </div>
           )}
         </div>
 
-        {/* Waveform & Pronunciation Analysis Feedback */}
-        {(isListening || isAssessing || lastResult) && (
-          <div className="space-y-3">
-            {isListening && <WaveformBars bars={volumeBars} active={isListening} />}
-            <PronunciationPanel
-              result={lastResult}
-              interimTranscript={interimTranscript}
-              isListening={isListening}
-              isAssessing={isAssessing}
-              onSpeakWord={(txt, rate) => speak(txt, rate)}
-            />
-          </div>
-        )}
-
-        {failoverNotice && (
-          <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-xs text-blue-800 dark:text-blue-200">
-            {failoverNotice}
-          </div>
-        )}
-
-        {micError && (
-          <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-300 flex flex-wrap items-center justify-between gap-2">
-            <span>{micError}</span>
-            <Button variant="amber" size="sm" onClick={handleManualPracticeRep}>
-              Tự đọc + Ghi 1 lượt
-            </Button>
-          </div>
-        )}
-
-        {/* Controls Bar (Desktop inline + Mobile accessible) */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2">
+        {/* Desktop Inline Controls Bar (positioned ABOVE PronunciationPanel so scores never push Mic down) */}
+        <div className="hidden lg:flex flex-wrap items-center justify-between gap-2.5 pt-1">
           <div className="flex items-center gap-2 flex-wrap">
             <Button
               variant="secondary"
@@ -623,6 +662,35 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
             )}
           </div>
         </div>
+
+        {/* Waveform & Pronunciation Analysis Feedback */}
+        {(isListening || isAssessing || lastResult) && (
+          <div className="space-y-3">
+            {isListening && <WaveformBars bars={volumeBars} active={isListening} />}
+            <PronunciationPanel
+              result={lastResult}
+              interimTranscript={interimTranscript}
+              isListening={isListening}
+              isAssessing={isAssessing}
+              onSpeakWord={(txt, rate) => speak(txt, rate)}
+            />
+          </div>
+        )}
+
+        {failoverNotice && (
+          <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-xs text-blue-800 dark:text-blue-200">
+            {failoverNotice}
+          </div>
+        )}
+
+        {micError && (
+          <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-300 flex flex-wrap items-center justify-between gap-2">
+            <span>{micError}</span>
+            <Button variant="amber" size="sm" onClick={handleManualPracticeRep}>
+              Tự đọc + Ghi 1 lượt
+            </Button>
+          </div>
+        )}
 
         {/* Next Sentence / Wave Completion / Exam Trigger Footer */}
         <div className="pt-3 border-t border-[var(--border-ink)] flex flex-wrap items-center justify-between gap-3">
@@ -717,6 +785,162 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
           )}
         </div>
       </Card>
+
+      {/* Sticky Mobile Thumb-Zone Action Dock (always visible without scrolling!) */}
+      <div
+        aria-label="Thanh điều khiển nhanh trên điện thoại"
+        className="lg:hidden fixed inset-x-0 z-20 bottom-[calc(56px+max(0.75rem,env(safe-area-inset-bottom)))] bg-[var(--bg-surface)]/95 backdrop-blur-md border-t border-[var(--border-ink)] shadow-[0_-4px_16px_rgba(28,25,23,0.08)] px-3 py-2"
+      >
+        {(isListening || isAssessing || lastResult) && (
+          <div className="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-[var(--border-ink)] text-[11px]">
+            {isAssessing ? (
+              <span className="font-bold text-blue-600 dark:text-blue-400 animate-pulse">
+                Đang chấm bằng Gemini AI...
+              </span>
+            ) : isListening ? (
+              <span className="font-bold text-[var(--cinnabar)] truncate">
+                {interimTranscript ? `Đang nghe: ${interimTranscript}` : 'Đang nghe giọng đọc...'}
+              </span>
+            ) : lastResult ? (
+              <span className="font-bold truncate">
+                Kết quả vừa đọc:{' '}
+                <span
+                  className={
+                    lastResult.nativeScore >= 85
+                      ? 'text-[var(--jade)]'
+                      : lastResult.nativeScore >= 65
+                      ? 'text-amber-600'
+                      : 'text-red-600'
+                  }
+                >
+                  {lastResult.nativeScore}% bản xứ
+                </span>
+                {lastResult.wrongWords.length > 0
+                  ? ` • ${lastResult.wrongWords.length} từ cần sửa`
+                  : ' • Chuẩn!'}
+              </span>
+            ) : null}
+
+            <span className="font-extrabold text-[var(--text-muted)] shrink-0">
+              {completedReps}/{targetReps}
+            </span>
+          </div>
+        )}
+
+        <div className="flex items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => speak(activeSentence.chinese, state.settings.ttsRate)}
+              aria-label="Nghe mẫu"
+              className="flex flex-col items-center justify-center px-2.5 py-1.5 rounded-xl bg-[var(--bg-subtle)] text-[var(--text-ink)] text-[10px] font-bold cursor-pointer active:scale-95"
+            >
+              <Volume2 className="w-4 h-4 text-[var(--cinnabar)]" />
+              <span>Nghe</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => speak(activeSentence.chinese, 0.7)}
+              aria-label="Nghe chậm 0.7x"
+              className="px-2 py-2.5 rounded-xl bg-[var(--bg-subtle)] text-[var(--text-ink)] text-[11px] font-bold cursor-pointer active:scale-95"
+            >
+              0.7x
+            </button>
+          </div>
+
+          <div className="flex-1 flex items-center justify-center gap-1.5 min-w-0">
+            {canGoNextNormal ? (
+              <Button
+                variant="jade"
+                size="md"
+                fullWidth
+                onClick={isLastSentenceInLevel ? onGoToExam : handleAdvanceNormal}
+              >
+                {isLastSentenceInLevel ? (
+                  <>
+                    <GraduationCap className="w-4 h-4" />
+                    Thi HSK {dataset.level}
+                  </>
+                ) : (
+                  <>
+                    Qua câu tiếp
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </Button>
+            ) : isWaveMode && waveTaskDone ? (
+              <Button variant="jade" size="md" fullWidth onClick={handleAdvanceWave}>
+                Tiếp tục
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            ) : (
+              <Button
+                variant={isListening ? 'danger' : 'primary'}
+                size="md"
+                fullWidth
+                disabled={isAssessing}
+                onClick={
+                  engineResolution.engine === 'gemini' || capability.speechRecognitionSupported
+                    ? toggleListening
+                    : handleManualPracticeRep
+                }
+              >
+                {isAssessing ? (
+                  <>
+                    <RotateCw className="w-4 h-4 animate-spin" />
+                    Đang chấm...
+                  </>
+                ) : isListening ? (
+                  <>
+                    <MicOff className="w-4 h-4" />
+                    Dừng nghe
+                  </>
+                ) : engineResolution.engine === 'gemini' ? (
+                  <>
+                    <Mic className="w-4 h-4" />
+                    Đọc (Gemini)
+                  </>
+                ) : capability.speechRecognitionSupported ? (
+                  <>
+                    <Mic className="w-4 h-4" />
+                    Đọc & Chấm
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 className="w-4 h-4" />
+                    Ghi +1
+                  </>
+                )}
+              </Button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                stopListening();
+                setRecallModalOpen(true);
+              }}
+              aria-label="Test thuộc lòng"
+              className="flex flex-col items-center justify-center px-2.5 py-1.5 rounded-xl bg-[var(--bg-subtle)] text-[var(--text-ink)] text-[10px] font-bold cursor-pointer active:scale-95"
+            >
+              <BookOpenCheck className="w-4 h-4 text-[var(--jade)]" />
+              <span>Test</span>
+            </button>
+            {capability.speechRecognitionSupported && (
+              <button
+                type="button"
+                onClick={handleManualPracticeRep}
+                aria-label="Ghi 1 lượt tự đọc"
+                className="px-2 py-2.5 rounded-xl bg-[var(--bg-subtle)] text-[var(--text-muted)] text-[11px] font-bold cursor-pointer active:scale-95"
+              >
+                +1
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
 
       {/* Keyboard shortcut hint (desktop only) */}
       <div className="hidden lg:flex items-center justify-center gap-4 text-[11px] text-[var(--text-muted)]">

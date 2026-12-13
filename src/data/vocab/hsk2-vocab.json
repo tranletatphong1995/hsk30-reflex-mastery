@@ -1,0 +1,3453 @@
+[
+  {
+    "vocabId": "hsk2-0001",
+    "id": 301,
+    "level": 2,
+    "hanzi": "啊",
+    "traditional": "啊",
+    "pinyin": "a",
+    "pos": "助",
+    "posVi": "Trợ từ",
+    "meaningVi": "à, nhé, đấy (trợ từ ngữ khí cuối câu)",
+    "hanViet": "A",
+    "englishDefs": [
+      "(sentence ending) adds emphasis or warmth"
+    ],
+    "memoryTip": "Đặt cuối câu để làm giọng điệu thân mật, cảm thán hoặc nhắc nhở nhẹ: 真好啊 (Thật tốt quá!)."
+  },
+  {
+    "vocabId": "hsk2-0002",
+    "id": 302,
+    "level": 2,
+    "hanzi": "爱好",
+    "traditional": "愛好",
+    "pinyin": "àihào",
+    "pos": "动、名",
+    "posVi": "Động từ / Danh từ",
+    "meaningVi": "sở thích; thích, ưa chuộng",
+    "hanViet": "Ái Hảo",
+    "englishDefs": [
+      "to like; to be fond of; to take pleasure in; to be keen on",
+      "interest; hobby"
+    ],
+    "memoryTip": "爱 (ái: yêu) + 好 (hào: thích) = thứ bạn yêu thích → sở thích."
+  },
+  {
+    "vocabId": "hsk2-0003",
+    "id": 303,
+    "level": 2,
+    "hanzi": "白色",
+    "traditional": "白色",
+    "pinyin": "báisè",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "màu trắng",
+    "hanViet": "Bạch Sắc",
+    "englishDefs": [
+      "white",
+      "fig. reactionary",
+      "anti-communist"
+    ],
+    "memoryTip": "白 (bạch: trắng) + 色 (sắc: màu) = màu trắng."
+  },
+  {
+    "vocabId": "hsk2-0004",
+    "id": 304,
+    "level": 2,
+    "hanzi": "班",
+    "traditional": "班",
+    "pinyin": "bān",
+    "pos": "名、（量）",
+    "posVi": "Danh từ / Lượng từ",
+    "meaningVi": "lớp học, ca làm; chuyến (xe)",
+    "hanViet": "Ban",
+    "englishDefs": [
+      "class, team, group",
+      "work shift",
+      "classifier for groups and scheduled services"
+    ],
+    "memoryTip": "Dùng cho lớp học (这个班), ca trực (上班), hoặc chuyến xe/chuyến bay (这班车)."
+  },
+  {
+    "vocabId": "hsk2-0005",
+    "id": 305,
+    "level": 2,
+    "hanzi": "帮",
+    "traditional": "幇",
+    "pinyin": "bāng",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "giúp đỡ, giúp",
+    "hanViet": "Bang",
+    "englishDefs": [
+      "to help",
+      "for sb (i.e. as a help)",
+      "to assist"
+    ],
+    "memoryTip": "帮 + ai + làm gì (帮我拿一下: giúp tôi cầm một chút). Thường mang tân ngữ phía sau."
+  },
+  {
+    "vocabId": "hsk2-0006",
+    "id": 306,
+    "level": 2,
+    "hanzi": "帮忙",
+    "traditional": "幫忙",
+    "pinyin": "bāngmáng",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "giúp đỡ, phụ giúp",
+    "hanViet": "Bang Mang",
+    "englishDefs": [
+      "to help",
+      "to lend a hand",
+      "to do a favor"
+    ],
+    "memoryTip": "Động từ ly hợp: không gắn tân ngữ trực tiếp sau 帮忙, mà nói 帮我忙 hoặc 来帮忙."
+  },
+  {
+    "vocabId": "hsk2-0007",
+    "id": 307,
+    "level": 2,
+    "hanzi": "包",
+    "traditional": "包",
+    "pinyin": "bāo",
+    "pos": "动、名、量",
+    "posVi": "Danh từ / Động từ / Lượng từ",
+    "meaningVi": "túi, cặp, ba lô; gói, bọc; gói (lượng từ)",
+    "hanViet": "Bao",
+    "englishDefs": [
+      "bag",
+      "to wrap",
+      "bundle"
+    ],
+    "memoryTip": "Cái túi đựng mọi thứ được 'bao' bọc bên trong (书包: cặp sách, 钱包: ví tiền)."
+  },
+  {
+    "vocabId": "hsk2-0008",
+    "id": 308,
+    "level": 2,
+    "hanzi": "本子",
+    "traditional": "本子",
+    "pinyin": "běnzi",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "quyển vở, sổ tay",
+    "hanViet": "Bản Tử",
+    "englishDefs": [
+      "notebook",
+      "book"
+    ],
+    "memoryTip": "本 (bản: quyển) + 子 (hậu tố danh từ) = quyển vở để ghi chép."
+  },
+  {
+    "vocabId": "hsk2-0009",
+    "id": 309,
+    "level": 2,
+    "hanzi": "比",
+    "traditional": "比",
+    "pinyin": "bǐ",
+    "pos": "动、介",
+    "posVi": "Giới từ / Động từ",
+    "meaningVi": "so với, hơn; so sánh",
+    "hanViet": "Tỷ",
+    "englishDefs": [
+      "(followed by a noun and adjective) more {adj.} than {noun}",
+      "ratio",
+      "to compare"
+    ],
+    "memoryTip": "Hai người đứng cạnh nhau so cao thấp: A 比 B + Tính từ (A hơn B...)."
+  },
+  {
+    "vocabId": "hsk2-0010",
+    "id": 310,
+    "level": 2,
+    "hanzi": "笔",
+    "traditional": "筆",
+    "pinyin": "bǐ",
+    "pos": "名、（量）",
+    "posVi": "Danh từ / Lượng từ",
+    "meaningVi": "bút (bút bi, bút chì, bút lông); nét (chữ)",
+    "hanViet": "Bút",
+    "englishDefs": [
+      "pen, pencil, writing brush",
+      "classifier for sums of money or deals",
+      "brushstroke, stroke"
+    ],
+    "memoryTip": "Bộ trúc (竹) trên đầu + 毛 (lông) bên dưới = cây bút lông ngày xưa làm từ tre và lông."
+  },
+  {
+    "vocabId": "hsk2-0011",
+    "id": 311,
+    "level": 2,
+    "hanzi": "别",
+    "traditional": "別",
+    "pinyin": "bié",
+    "pos": "副",
+    "posVi": "Phó từ",
+    "meaningVi": "đừng, chớ",
+    "hanViet": "Biệt",
+    "englishDefs": [
+      "don't ...!",
+      "to leave; to part (from)",
+      "(literary) to differentiate; to distinguish"
+    ],
+    "memoryTip": "别 + Động từ (+ 了): đừng làm gì đó nữa (别忘了: đừng quên nhé)."
+  },
+  {
+    "vocabId": "hsk2-0012",
+    "id": 312,
+    "level": 2,
+    "hanzi": "不错",
+    "traditional": "不錯",
+    "pinyin": "búcuò",
+    "pos": "形",
+    "posVi": "Tính từ",
+    "meaningVi": "khá tốt, không tệ, tuyệt",
+    "hanViet": "Bất Thác",
+    "englishDefs": [
+      "pretty good",
+      "not bad",
+      "correct"
+    ],
+    "memoryTip": "不 (không) + 错 (sai/tệ) = không sai/không tệ → rất ổn, khá tốt."
+  },
+  {
+    "vocabId": "hsk2-0013",
+    "id": 313,
+    "level": 2,
+    "hanzi": "不好意思",
+    "traditional": "不好意思",
+    "pinyin": "bù hǎoyìsi",
+    "pos": "",
+    "posVi": "Cụm từ",
+    "meaningVi": "ngại quá, xin lỗi (làm phiền)",
+    "hanViet": "Bất Hảo Ý Tư",
+    "englishDefs": [
+      "to feel embarrassed",
+      "to find it embarrassing",
+      "to be sorry (for inconveniencing sb)"
+    ],
+    "memoryTip": "Dùng khi muốn xin phép làm phiền hoặc ngại ngùng: 不好意思，请问..."
+  },
+  {
+    "vocabId": "hsk2-0014",
+    "id": 314,
+    "level": 2,
+    "hanzi": "长",
+    "traditional": "長",
+    "pinyin": "cháng",
+    "pos": "形",
+    "posVi": "Tính từ",
+    "meaningVi": "dài",
+    "hanViet": "Trường",
+    "englishDefs": [
+      "long",
+      "(bound form) length",
+      "(bound form) strong point; forte"
+    ],
+    "memoryTip": "Đối nghĩa với 短 (ngắn). Lưu ý đọc 'cháng' là dài, đọc 'zhǎng' là lớn lên/trưởng."
+  },
+  {
+    "vocabId": "hsk2-0015",
+    "id": 315,
+    "level": 2,
+    "hanzi": "车站",
+    "traditional": "車站",
+    "pinyin": "chēzhàn",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bến xe, nhà ga",
+    "hanViet": "Xa Trạm",
+    "englishDefs": [
+      "rail station",
+      "bus stop"
+    ],
+    "memoryTip": "车 (xe) + 站 (trạm dừng) = trạm xe buýt hoặc nhà ga tàu."
+  },
+  {
+    "vocabId": "hsk2-0016",
+    "id": 316,
+    "level": 2,
+    "hanzi": "出",
+    "traditional": "出",
+    "pinyin": "chū",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "ra, đi ra, xuất hiện",
+    "hanViet": "Xuất",
+    "englishDefs": [
+      "to go out, to come out",
+      "to happen, to arise",
+      "(after a verb) out, a result achieved"
+    ],
+    "memoryTip": "Hình hai ngọn núi chồng lên nhau: bước chân ra khỏi cửa/hang. Đối nghĩa với 进 (vào)."
+  },
+  {
+    "vocabId": "hsk2-0017",
+    "id": 317,
+    "level": 2,
+    "hanzi": "出国",
+    "traditional": "出國",
+    "pinyin": "chūguó",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "ra nước ngoài, xuất ngoại",
+    "hanViet": "Xuất Quốc",
+    "englishDefs": [
+      "to go abroad; to leave the country"
+    ],
+    "memoryTip": "出 (ra khỏi) + 国 (đất nước) = đi nước ngoài."
+  },
+  {
+    "vocabId": "hsk2-0018",
+    "id": 318,
+    "level": 2,
+    "hanzi": "出来",
+    "traditional": "出來",
+    "pinyin": "chūlái",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "đi ra (hướng về phía người nói), xuất hiện",
+    "hanViet": "Xuất Lai",
+    "englishDefs": [
+      "to come out",
+      "to appear",
+      "to arise"
+    ],
+    "memoryTip": "出 (ra) + 来 (về phía người nói) = từ trong đi ra ngoài chỗ người nói đứng."
+  },
+  {
+    "vocabId": "hsk2-0019",
+    "id": 319,
+    "level": 2,
+    "hanzi": "出门",
+    "traditional": "出門",
+    "pinyin": "chūmén",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "ra khỏi nhà, đi ra ngoài",
+    "hanViet": "Xuất Môn",
+    "englishDefs": [
+      "to go out",
+      "to leave home",
+      "to go on a journey"
+    ],
+    "memoryTip": "出 (bước ra) + 门 (cửa nhà) = đi ra ngoài, đi ra khỏi nhà."
+  },
+  {
+    "vocabId": "hsk2-0020",
+    "id": 320,
+    "level": 2,
+    "hanzi": "出去",
+    "traditional": "出去",
+    "pinyin": "chūqù",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "đi ra ngoài (rời xa người nói)",
+    "hanViet": "Xuất Khứ",
+    "englishDefs": [
+      "to go out"
+    ],
+    "memoryTip": "出 (ra) + 去 (đi ra xa người nói) = từ chỗ người nói đi ra ngoài."
+  },
+  {
+    "vocabId": "hsk2-0021",
+    "id": 321,
+    "level": 2,
+    "hanzi": "床",
+    "traditional": "床",
+    "pinyin": "chuáng",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "cái giường",
+    "hanViet": "Sàng",
+    "englishDefs": [
+      "bed; couch (furniture that one can lie down on)",
+      "classifier for blankets, quilts etc",
+      "bed; bottom (of rivers, oceans, gardens etc)"
+    ],
+    "memoryTip": "Bộ 广 (mái nhà) che chữ 木 (gỗ) = chiếc giường gỗ đặt trong nhà."
+  },
+  {
+    "vocabId": "hsk2-0022",
+    "id": 322,
+    "level": 2,
+    "hanzi": "词",
+    "traditional": "䛐",
+    "pinyin": "cí",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "từ ngữ, từ vựng, lời bài hát",
+    "hanViet": "Từ",
+    "englishDefs": [
+      "word",
+      "statement; speech; lyrics",
+      "a form of lyric poetry, flourishing in the Song dynasty 宋朝"
+    ],
+    "memoryTip": "Bộ ngôn (讠) đứng đầu → liên quan đến lời nói, từ vựng (生词: từ mới)."
+  },
+  {
+    "vocabId": "hsk2-0023",
+    "id": 323,
+    "level": 2,
+    "hanzi": "次",
+    "traditional": "次",
+    "pinyin": "cì",
+    "pos": "量、（形）",
+    "posVi": "Lượng từ / Tính từ",
+    "meaningVi": "lần, lượt; thứ (nhì)",
+    "hanViet": "Thứ",
+    "englishDefs": [
+      "classifier for enumerated events: time",
+      "next in sequence",
+      "second"
+    ],
+    "memoryTip": "Dùng đếm số lần hành động: 一次 (một lần), 下次 (lần sau)."
+  },
+  {
+    "vocabId": "hsk2-0024",
+    "id": 324,
+    "level": 2,
+    "hanzi": "从",
+    "traditional": "从",
+    "pinyin": "cóng",
+    "pos": "介、（副）",
+    "posVi": "Giới từ",
+    "meaningVi": "từ (điểm xuất phát về thời gian hoặc không gian)",
+    "hanViet": "Tòng",
+    "englishDefs": [
+      "from; through; via",
+      "(bound form) to follow",
+      "(bound form) to obey"
+    ],
+    "memoryTip": "Hai chữ 人 (người) đi nối đuôi nhau: đi theo, bắt đầu từ (从...到...: từ... đến...)."
+  },
+  {
+    "vocabId": "hsk2-0025",
+    "id": 325,
+    "level": 2,
+    "hanzi": "从小",
+    "traditional": "從小",
+    "pinyin": "cóngxiǎo",
+    "pos": "副",
+    "posVi": "Phó từ",
+    "meaningVi": "từ nhỏ, từ bé",
+    "hanViet": "Tòng Tiểu",
+    "englishDefs": [
+      "from childhood; from a young age"
+    ],
+    "memoryTip": "从 (từ) + 小 (nhỏ) = ngay từ khi còn nhỏ."
+  },
+  {
+    "vocabId": "hsk2-0026",
+    "id": 326,
+    "level": 2,
+    "hanzi": "错",
+    "traditional": "錯",
+    "pinyin": "cuò",
+    "pos": "形",
+    "posVi": "Tính từ",
+    "meaningVi": "sai, nhầm, lỗi",
+    "hanViet": "Thác",
+    "englishDefs": [
+      "wrong",
+      "mistake",
+      "bad"
+    ],
+    "memoryTip": "Đối nghĩa với 对 (đúng). Có thể làm bổ ngữ kết quả: 写错了 (viết nhầm rồi)."
+  },
+  {
+    "vocabId": "hsk2-0027",
+    "id": 327,
+    "level": 2,
+    "hanzi": "打",
+    "traditional": "打",
+    "pinyin": "dǎ",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "đánh, gọi (điện thoại), chơi (bóng), bắt (xe)",
+    "hanViet": "Đả",
+    "englishDefs": [
+      "to hit, to strike, to fight",
+      "to make (a phone call), to do",
+      "to play (a ball game)"
+    ],
+    "memoryTip": "Có bộ thủ gảy (扌) bên trái: hành động dùng tay như 打电话 (gọi điện), 打篮球 (chơi bóng rổ)."
+  },
+  {
+    "vocabId": "hsk2-0028",
+    "id": 328,
+    "level": 2,
+    "hanzi": "打车",
+    "traditional": "打車",
+    "pinyin": "dǎchē",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "bắt taxi, gọi xe",
+    "hanViet": "Đả Xa",
+    "englishDefs": [
+      "to take a taxi (in town)",
+      "to hitch a lift"
+    ],
+    "memoryTip": "打 (vẫy tay gọi) + 车 (xe) = vẫy/bắt taxi."
+  },
+  {
+    "vocabId": "hsk2-0029",
+    "id": 329,
+    "level": 2,
+    "hanzi": "打开",
+    "traditional": "打開",
+    "pinyin": "dǎkāi",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "mở ra, bật lên (đèn, máy tính, cửa)",
+    "hanViet": "Đả Khai",
+    "englishDefs": [
+      "to open",
+      "to turn on",
+      "to show (a ticket)"
+    ],
+    "memoryTip": "打 (tác động bằng tay) + 开 (mở) = mở sách, mở cửa hoặc bật thiết bị."
+  },
+  {
+    "vocabId": "hsk2-0030",
+    "id": 330,
+    "level": 2,
+    "hanzi": "但",
+    "traditional": "但",
+    "pinyin": "dàn",
+    "pos": "连、（副）",
+    "posVi": "Liên từ / Phó từ",
+    "meaningVi": "nhưng, tuy nhiên; chỉ",
+    "hanViet": "Đãn",
+    "englishDefs": [
+      "but; yet; however; still",
+      "merely; only; just"
+    ],
+    "memoryTip": "Dạng ngắn gọn của 但是, rất hay dùng trong khẩu ngữ và văn viết ngắn."
+  },
+  {
+    "vocabId": "hsk2-0031",
+    "id": 331,
+    "level": 2,
+    "hanzi": "但是",
+    "traditional": "但是",
+    "pinyin": "dànshì",
+    "pos": "连",
+    "posVi": "Liên từ",
+    "meaningVi": "nhưng, nhưng mà",
+    "hanViet": "Đãn Thị",
+    "englishDefs": [
+      "but; however"
+    ],
+    "memoryTip": "Thường đi cặp với 虽然 (tuy rằng): 虽然..., 但是... (Tuy..., nhưng...)."
+  },
+  {
+    "vocabId": "hsk2-0032",
+    "id": 332,
+    "level": 2,
+    "hanzi": "得",
+    "traditional": "得",
+    "pinyin": "de",
+    "pos": "助",
+    "posVi": "Trợ từ",
+    "meaningVi": "(trợ từ kết cấu nối động từ với bổ ngữ trình độ/khả năng)",
+    "hanViet": "Đắc",
+    "englishDefs": [
+      "(links an action to how well it is done)",
+      "(links to a result or possibility)"
+    ],
+    "memoryTip": "Đứng sau động từ để đánh giá mức độ: 说得很好 (nói rất hay), 跑得快 (chạy nhanh)."
+  },
+  {
+    "vocabId": "hsk2-0033",
+    "id": 333,
+    "level": 2,
+    "hanzi": "地",
+    "traditional": "地",
+    "pinyin": "de",
+    "pos": "助",
+    "posVi": "Trợ từ",
+    "meaningVi": "(trợ từ kết cấu đặt sau trạng ngữ miêu tả cách thức hành động)",
+    "hanViet": "Địa",
+    "englishDefs": [
+      "-ly (marks how an action is done)"
+    ],
+    "memoryTip": "Công thức: Tính từ/Trạng ngữ + 地 + Động từ (开心地笑: cười một cách vui vẻ)."
+  },
+  {
+    "vocabId": "hsk2-0034",
+    "id": 334,
+    "level": 2,
+    "hanzi": "等",
+    "traditional": "等",
+    "pinyin": "děng",
+    "pos": "动、（介）",
+    "posVi": "Động từ / Giới từ",
+    "meaningVi": "đợi, chờ; vân vân",
+    "hanViet": "Đẳng",
+    "englishDefs": [
+      "to wait for; to await",
+      "by the time; when; till",
+      "and so on; etc.; et al."
+    ],
+    "memoryTip": "等一下 (đợi một chút), 等你 (chờ bạn); đặt cuối liệt kê nghĩa là 'vân vân'."
+  },
+  {
+    "vocabId": "hsk2-0035",
+    "id": 335,
+    "level": 2,
+    "hanzi": "地铁",
+    "traditional": "地鐵",
+    "pinyin": "dìtiě",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "tàu điện ngầm",
+    "hanViet": "Địa Thiết",
+    "englishDefs": [
+      "underground railway; subway",
+      "subway train"
+    ],
+    "memoryTip": "地 (dưới đất) + 铁 (đường sắt) = tàu chạy đường sắt ngầm dưới lòng đất."
+  },
+  {
+    "vocabId": "hsk2-0036",
+    "id": 336,
+    "level": 2,
+    "hanzi": "点",
+    "traditional": "点",
+    "pinyin": "diǎn",
+    "pos": "动、（名、量）",
+    "posVi": "Động từ / Danh từ / Lượng từ",
+    "meaningVi": "gọi (món ăn); giờ, điểm; chút ít",
+    "hanViet": "Điểm",
+    "englishDefs": [],
+    "memoryTip": "Học theo cụm: 点菜 (gọi món), 三点 (3 giờ), 一点儿 (một chút)."
+  },
+  {
+    "vocabId": "hsk2-0037",
+    "id": 337,
+    "level": 2,
+    "hanzi": "懂",
+    "traditional": "懂",
+    "pinyin": "dǒng",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "hiểu, nắm được",
+    "hanViet": "Đổng",
+    "englishDefs": [
+      "to understand",
+      "to comprehend"
+    ],
+    "memoryTip": "Có bộ tâm đứng (忄): hiểu thấu trong lòng → 听懂 (nghe hiểu), 看懂 (đọc hiểu)."
+  },
+  {
+    "vocabId": "hsk2-0038",
+    "id": 338,
+    "level": 2,
+    "hanzi": "动",
+    "traditional": "動",
+    "pinyin": "dòng",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "động đậy, di chuyển, cảm động",
+    "hanViet": "Động",
+    "englishDefs": [
+      "(of sth) to move",
+      "to touch",
+      "to set in movement"
+    ],
+    "memoryTip": "Chữ 力 (sức lực) ở bên phải: dùng sức để làm vật gì đó chuyển động (运动: vận động)."
+  },
+  {
+    "vocabId": "hsk2-0039",
+    "id": 339,
+    "level": 2,
+    "hanzi": "饭馆",
+    "traditional": "飯館",
+    "pinyin": "fànguǎn",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "nhà hàng, quán ăn",
+    "hanViet": "Phạn Quán",
+    "englishDefs": [
+      "restaurant"
+    ],
+    "memoryTip": "饭 (cơm) + 馆 (quán/tòa nhà) = quán cơm, nhà hàng."
+  },
+  {
+    "vocabId": "hsk2-0040",
+    "id": 340,
+    "level": 2,
+    "hanzi": "飞",
+    "traditional": "飛",
+    "pinyin": "fēi",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "bay",
+    "hanViet": "Phi",
+    "englishDefs": [
+      "to fly"
+    ],
+    "memoryTip": "Hình dáng giống cánh chim đang sải cánh bay trên bầu trời (飞机: máy bay)."
+  },
+  {
+    "vocabId": "hsk2-0041",
+    "id": 341,
+    "level": 2,
+    "hanzi": "高",
+    "traditional": "高",
+    "pinyin": "gāo",
+    "pos": "形、名",
+    "posVi": "Tính từ / Danh từ",
+    "meaningVi": "cao; họ Cao",
+    "hanViet": "Cao",
+    "englishDefs": [
+      "high",
+      "tall",
+      "loud"
+    ],
+    "memoryTip": "Hình tòa lầu cao có mái nhọn và cửa sổ. Đối nghĩa với 矮 (thấp) hoặc 低."
+  },
+  {
+    "vocabId": "hsk2-0042",
+    "id": 342,
+    "level": 2,
+    "hanzi": "高中",
+    "traditional": "高中",
+    "pinyin": "gāozhōng",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "trường cấp 3, trung học phổ thông",
+    "hanViet": "Cao Trung",
+    "englishDefs": [
+      "senior high school"
+    ],
+    "memoryTip": "高级中学 viết tắt thành 高中 (cấp cao của bậc trung học → THPT)."
+  },
+  {
+    "vocabId": "hsk2-0043",
+    "id": 343,
+    "level": 2,
+    "hanzi": "告诉",
+    "traditional": "告訴",
+    "pinyin": "gàosu",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "nói với, bảo, cho biết",
+    "hanViet": "Cáo Tố",
+    "englishDefs": [
+      "to tell; to inform; to let know"
+    ],
+    "memoryTip": "Cấu trúc chuẩn: 告诉 + ai + việc gì (không dùng 跟 để nối như 告诉跟我)."
+  },
+  {
+    "vocabId": "hsk2-0044",
+    "id": 344,
+    "level": 2,
+    "hanzi": "个子",
+    "traditional": "個子",
+    "pinyin": "gèzi",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "vóc dáng, chiều cao (của người)",
+    "hanViet": "Cá Tử",
+    "englishDefs": [
+      "stature; height; size (of a person or object)",
+      "(agriculture) bundle of cereal stalks tied together"
+    ],
+    "memoryTip": "Thường nói 个子高 (dáng cao) hoặc 个子矮 (dáng thấp)."
+  },
+  {
+    "vocabId": "hsk2-0045",
+    "id": 345,
+    "level": 2,
+    "hanzi": "跟",
+    "traditional": "跟",
+    "pinyin": "gēn",
+    "pos": "介、连、（名、动）",
+    "posVi": "Giới từ / Liên từ",
+    "meaningVi": "với, cùng; và; đi theo",
+    "hanViet": "Cân",
+    "englishDefs": [
+      "with",
+      "to follow closely",
+      "heel"
+    ],
+    "memoryTip": "Có bộ túc (⻊: chân) bên trái: bước chân đi theo sát gót → cùng với (跟我一起去)."
+  },
+  {
+    "vocabId": "hsk2-0046",
+    "id": 346,
+    "level": 2,
+    "hanzi": "公交车",
+    "traditional": "公交車",
+    "pinyin": "gōngjiāochē",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "xe buýt công cộng",
+    "hanViet": "Công Giao Xa",
+    "englishDefs": [
+      "public transport vehicle",
+      "town bus"
+    ],
+    "memoryTip": "Viết tắt của 公共交通车 (xe giao thông công cộng)."
+  },
+  {
+    "vocabId": "hsk2-0047",
+    "id": 347,
+    "level": 2,
+    "hanzi": "过",
+    "traditional": "過",
+    "pinyin": "guò",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "qua, đi qua, đón (lễ/sinh nhật), trải qua",
+    "hanViet": "Quá",
+    "englishDefs": [
+      "to cross",
+      "to go over",
+      "to pass (time)"
+    ],
+    "memoryTip": "Đọc thanh 4 (guò) khi là động từ: 过马路 (qua đường), 过生日 (đón sinh nhật)."
+  },
+  {
+    "vocabId": "hsk2-0048",
+    "id": 348,
+    "level": 2,
+    "hanzi": "过来",
+    "traditional": "過來",
+    "pinyin": "guòlái",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "qua đây, đi lại đây",
+    "hanViet": "Quá Lai",
+    "englishDefs": [
+      "to come over",
+      "to manage",
+      "to handle"
+    ],
+    "memoryTip": "过 (qua) + 来 (lại gần người nói) = bước qua phía này."
+  },
+  {
+    "vocabId": "hsk2-0049",
+    "id": 349,
+    "level": 2,
+    "hanzi": "过年",
+    "traditional": "過年",
+    "pinyin": "guònián",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "ăn Tết, đón năm mới",
+    "hanViet": "Quá Niên",
+    "englishDefs": [
+      "to celebrate the Chinese New Year"
+    ],
+    "memoryTip": "过 (trải qua/đón) + 年 (năm) = đón Tết âm lịch."
+  },
+  {
+    "vocabId": "hsk2-0050",
+    "id": 350,
+    "level": 2,
+    "hanzi": "过去",
+    "traditional": "過去",
+    "pinyin": "guòqù",
+    "pos": "动",
+    "posVi": "Động từ / Danh từ",
+    "meaningVi": "đi qua, qua đó; quá khứ, trước đây",
+    "hanViet": "Quá Khứ",
+    "englishDefs": [
+      "(in the) past; former; previous",
+      "to go over; to pass by"
+    ],
+    "memoryTip": "过 (qua) + 去 (xa người nói) = đi qua bên kia; cũng chỉ thời gian quá khứ."
+  },
+  {
+    "vocabId": "hsk2-0051",
+    "id": 351,
+    "level": 2,
+    "hanzi": "过",
+    "traditional": "過",
+    "pinyin": "guo",
+    "pos": "助",
+    "posVi": "Trợ từ",
+    "meaningVi": "đã từng (trợ từ động thái chỉ kinh nghiệm)",
+    "hanViet": "Quá",
+    "englishDefs": [
+      "to cross",
+      "to go over",
+      "to pass (time)"
+    ],
+    "memoryTip": "Đọc thanh nhẹ (guo) sau động từ để nói về trải nghiệm từng làm: 去过中国 (đã từng đi Trung Quốc)."
+  },
+  {
+    "vocabId": "hsk2-0052",
+    "id": 352,
+    "level": 2,
+    "hanzi": "还是",
+    "traditional": "還是",
+    "pinyin": "háishi",
+    "pos": "副、连",
+    "posVi": "Phó từ / Liên từ",
+    "meaningVi": "hay là (trong câu hỏi lựa chọn); vẫn, vẫn còn",
+    "hanViet": "Hoàn Thị",
+    "englishDefs": [
+      "still (as before)",
+      "or",
+      "had better"
+    ],
+    "memoryTip": "Trong câu hỏi lựa chọn dùng 还是 (茶还是咖啡？), trong câu trần thuật nghĩa là 'vẫn cứ'."
+  },
+  {
+    "vocabId": "hsk2-0053",
+    "id": 353,
+    "level": 2,
+    "hanzi": "黑色",
+    "traditional": "黑色",
+    "pinyin": "hēisè",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "màu đen",
+    "hanViet": "Hắc Sắc",
+    "englishDefs": [
+      "black"
+    ],
+    "memoryTip": "黑 (hắc: đen) + 色 (sắc: màu) = màu đen."
+  },
+  {
+    "vocabId": "hsk2-0054",
+    "id": 354,
+    "level": 2,
+    "hanzi": "红茶",
+    "traditional": "紅茶",
+    "pinyin": "hóngchá",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "hồng trà, trà đen",
+    "hanViet": "Hồng Trà",
+    "englishDefs": [
+      "black tea"
+    ],
+    "memoryTip": "Người Hoa gọi theo màu nước trà đỏ (红茶), tiếng Anh gọi là black tea theo màu lá trà."
+  },
+  {
+    "vocabId": "hsk2-0055",
+    "id": 355,
+    "level": 2,
+    "hanzi": "红色",
+    "traditional": "紅色",
+    "pinyin": "hóngsè",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "màu đỏ",
+    "hanViet": "Hồng Sắc",
+    "englishDefs": [
+      "red (color)",
+      "revolutionary"
+    ],
+    "memoryTip": "红 (hồng: đỏ) + 色 (sắc: màu) = màu đỏ tượng trưng cho may mắn."
+  },
+  {
+    "vocabId": "hsk2-0056",
+    "id": 356,
+    "level": 2,
+    "hanzi": "后面",
+    "traditional": "後面",
+    "pinyin": "hòumiàn",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "phía sau, đằng sau",
+    "hanViet": "Hậu Diện",
+    "englishDefs": [
+      "the back; the rear; the last bit",
+      "behind; near the end; at the back",
+      "later; afterwards"
+    ],
+    "memoryTip": "后 (sau) + 面 (mặt/phía) = phía sau. Đối nghĩa với 前面 (phía trước)."
+  },
+  {
+    "vocabId": "hsk2-0057",
+    "id": 357,
+    "level": 2,
+    "hanzi": "花",
+    "traditional": "花",
+    "pinyin": "huā",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "tiêu (tiền), tốn (thời gian)",
+    "hanViet": "Hoa",
+    "englishDefs": [
+      "flower",
+      "to spend (money, time)",
+      "blossom"
+    ],
+    "memoryTip": "花钱 (tiêu tiền), 花时间 (tốn thời gian) — tiền và thời gian bay đi nhanh như hoa nở rồi tàn."
+  },
+  {
+    "vocabId": "hsk2-0058",
+    "id": 358,
+    "level": 2,
+    "hanzi": "花",
+    "traditional": "花",
+    "pinyin": "huā",
+    "pos": "名、（形）",
+    "posVi": "Danh từ",
+    "meaningVi": "bông hoa, hoa",
+    "hanViet": "Hoa",
+    "englishDefs": [
+      "flower",
+      "to spend (money, time)",
+      "blossom"
+    ],
+    "memoryTip": "Có bộ thảo đầu (艹) trên cùng → chỉ thực vật, bông hoa."
+  },
+  {
+    "vocabId": "hsk2-0059",
+    "id": 359,
+    "level": 2,
+    "hanzi": "画",
+    "traditional": "畫",
+    "pinyin": "huà",
+    "pos": "动、名",
+    "posVi": "Động từ / Danh từ",
+    "meaningVi": "vẽ; bức tranh",
+    "hanViet": "Họa",
+    "englishDefs": [
+      "to draw; to paint",
+      "picture; painting",
+      "to draw (a line)"
+    ],
+    "memoryTip": "Chữ 田 (ruộng) nằm trong khung tranh: vẽ bản đồ ruộng đất → vẽ tranh, bức họa."
+  },
+  {
+    "vocabId": "hsk2-0060",
+    "id": 360,
+    "level": 2,
+    "hanzi": "坏",
+    "traditional": "壞",
+    "pinyin": "huài",
+    "pos": "形",
+    "posVi": "Tính từ",
+    "meaningVi": "hỏng, hư, xấu",
+    "hanViet": "Hoại",
+    "englishDefs": [
+      "broken",
+      "to break down",
+      "bad"
+    ],
+    "memoryTip": "Dùng cho đồ vật bị hỏng (手机坏了) hoặc tính cách/thói quen xấu."
+  },
+  {
+    "vocabId": "hsk2-0061",
+    "id": 361,
+    "level": 2,
+    "hanzi": "回来",
+    "traditional": "回來",
+    "pinyin": "huílái",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "quay về, trở lại (hướng về người nói)",
+    "hanViet": "Hồi Lai",
+    "englishDefs": [
+      "to return; to come back"
+    ],
+    "memoryTip": "Người nói đang ở nhà và hỏi người khác: 你什么时候回来？(Khi nào bạn về?)."
+  },
+  {
+    "vocabId": "hsk2-0062",
+    "id": 362,
+    "level": 2,
+    "hanzi": "回去",
+    "traditional": "回去",
+    "pinyin": "huíqù",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "quay về, trở về (rời xa vị trí hiện tại)",
+    "hanViet": "Hồi Khứ",
+    "englishDefs": [
+      "to return",
+      "to go back"
+    ],
+    "memoryTip": "Người nói đang ở công ty và nói: 我先回去了 (Tôi về nhà trước đây)."
+  },
+  {
+    "vocabId": "hsk2-0063",
+    "id": 363,
+    "level": 2,
+    "hanzi": "机场",
+    "traditional": "機場",
+    "pinyin": "jīchǎng",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "sân bay",
+    "hanViet": "Cơ Trường",
+    "englishDefs": [
+      "airport; airfield",
+      "(slang) service provider for Shadowsocks or similar software for circumventing Internet censorship"
+    ],
+    "memoryTip": "机 (máy bay 飞机) + 场 (bãi rộng) = sân bay."
+  },
+  {
+    "vocabId": "hsk2-0064",
+    "id": 364,
+    "level": 2,
+    "hanzi": "机票",
+    "traditional": "機票",
+    "pinyin": "jīpiào",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "vé máy bay",
+    "hanViet": "Cơ Phiếu",
+    "englishDefs": [
+      "plane ticket; airline ticket"
+    ],
+    "memoryTip": "机 (máy bay) + 票 (vé) = vé máy bay."
+  },
+  {
+    "vocabId": "hsk2-0065",
+    "id": 365,
+    "level": 2,
+    "hanzi": "记得",
+    "traditional": "記得",
+    "pinyin": "jìde",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "nhớ, ghi nhớ",
+    "hanViet": "Ký Đắc",
+    "englishDefs": [
+      "to remember"
+    ],
+    "memoryTip": "Đối nghĩa với 忘 (quên). Phủ định là 不记得 (không nhớ)."
+  },
+  {
+    "vocabId": "hsk2-0066",
+    "id": 366,
+    "level": 2,
+    "hanzi": "间",
+    "traditional": "間",
+    "pinyin": "jiān",
+    "pos": "量、（名）",
+    "posVi": "Lượng từ / Danh từ",
+    "meaningVi": "gian, căn (lượng từ cho phòng); giữa, khoảng",
+    "hanViet": "Gian",
+    "englishDefs": [
+      "between",
+      "classifier for rooms",
+      "within a definite time or space"
+    ],
+    "memoryTip": "Chữ 日 (mặt trời) lọt qua khe cửa 门 (môn): khoảng trống, gian phòng (一间房间)."
+  },
+  {
+    "vocabId": "hsk2-0067",
+    "id": 367,
+    "level": 2,
+    "hanzi": "教",
+    "traditional": "教",
+    "pinyin": "jiāo",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "dạy, giảng dạy",
+    "hanViet": "Giáo",
+    "englishDefs": [
+      "to teach; to instruct"
+    ],
+    "memoryTip": "教 + người + môn học: 教我们汉语 (dạy chúng tôi tiếng Hán)."
+  },
+  {
+    "vocabId": "hsk2-0068",
+    "id": 368,
+    "level": 2,
+    "hanzi": "教室",
+    "traditional": "教室",
+    "pinyin": "jiàoshì",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "phòng học, lớp học",
+    "hanViet": "Giáo Thất",
+    "englishDefs": [
+      "classroom"
+    ],
+    "memoryTip": "教 (dạy học) + 室 (phòng) = phòng học."
+  },
+  {
+    "vocabId": "hsk2-0069",
+    "id": 369,
+    "level": 2,
+    "hanzi": "介绍",
+    "traditional": "介紹",
+    "pinyin": "jièshào",
+    "pos": "动",
+    "posVi": "Động từ / Danh từ",
+    "meaningVi": "giới thiệu; lời giới thiệu",
+    "hanViet": "Giới Thiệu",
+    "englishDefs": [
+      "to give a presentation",
+      "introduction",
+      "to introduce (sb to sb)"
+    ],
+    "memoryTip": "介绍一下 (giới thiệu một chút), 自我介绍 (tự giới thiệu bản thân)."
+  },
+  {
+    "vocabId": "hsk2-0070",
+    "id": 370,
+    "level": 2,
+    "hanzi": "进",
+    "traditional": "進",
+    "pinyin": "jìn",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "vào, bước vào, tiến vào",
+    "hanViet": "Tiến",
+    "englishDefs": [
+      "to go in",
+      "to enter",
+      "to go forward"
+    ],
+    "memoryTip": "Bộ quai xước (辶: bước đi) + 井: bước vào trong. Đối nghĩa với 出 (ra)."
+  },
+  {
+    "vocabId": "hsk2-0071",
+    "id": 371,
+    "level": 2,
+    "hanzi": "近",
+    "traditional": "近",
+    "pinyin": "jìn",
+    "pos": "形",
+    "posVi": "Tính từ",
+    "meaningVi": "gần (khoảng cách, thời gian)",
+    "hanViet": "Cận",
+    "englishDefs": [
+      "near",
+      "close to",
+      "approximately"
+    ],
+    "memoryTip": "Đối nghĩa với 远 (xa). Cấu trúc: A 离 B 很近 (A rất gần B)."
+  },
+  {
+    "vocabId": "hsk2-0072",
+    "id": 372,
+    "level": 2,
+    "hanzi": "进来",
+    "traditional": "進來",
+    "pinyin": "jìnlái",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "đi vào (hướng về phía người nói ở bên trong)",
+    "hanViet": "Tiến Lai",
+    "englishDefs": [
+      "to come in"
+    ],
+    "memoryTip": "Người nói ở trong phòng mời khách: 请进来！(Mời vào!)."
+  },
+  {
+    "vocabId": "hsk2-0073",
+    "id": 373,
+    "level": 2,
+    "hanzi": "进去",
+    "traditional": "進去",
+    "pinyin": "jìnqù",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "đi vào (rời xa người nói ở bên ngoài)",
+    "hanViet": "Tiến Khứ",
+    "englishDefs": [
+      "to go in"
+    ],
+    "memoryTip": "Người nói ở ngoài cửa nói: 我们进去吧 (Chúng ta vào trong đi)."
+  },
+  {
+    "vocabId": "hsk2-0074",
+    "id": 374,
+    "level": 2,
+    "hanzi": "经常",
+    "traditional": "經常",
+    "pinyin": "jīngcháng",
+    "pos": "副",
+    "posVi": "Phó từ",
+    "meaningVi": "thường xuyên, hay",
+    "hanViet": "Kinh Thường",
+    "englishDefs": [
+      "frequently; constantly; regularly; often",
+      "day-to-day; everyday; daily"
+    ],
+    "memoryTip": "Thói quen lặp đi lặp lại: 我经常去跑步 (Tôi thường xuyên đi chạy bộ)."
+  },
+  {
+    "vocabId": "hsk2-0075",
+    "id": 375,
+    "level": 2,
+    "hanzi": "酒店",
+    "traditional": "酒店",
+    "pinyin": "jiǔdiàn",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "khách sạn",
+    "hanViet": "Tửu Điếm",
+    "englishDefs": [
+      "hotel",
+      "wine shop",
+      "pub (public house)"
+    ],
+    "memoryTip": "Ngày xưa là quán rượu có chỗ nghỉ trọ cho khách, nay dùng phổ biến nghĩa là khách sạn."
+  },
+  {
+    "vocabId": "hsk2-0076",
+    "id": 376,
+    "level": 2,
+    "hanzi": "就",
+    "traditional": "就",
+    "pinyin": "jiù",
+    "pos": "副、（介）",
+    "posVi": "Phó từ",
+    "meaningVi": "thì, liền, ngay; chính là, chỉ",
+    "hanViet": "Tựu",
+    "englishDefs": [
+      "just, only, exactly",
+      "then, in that case",
+      "as soon as, right away"
+    ],
+    "memoryTip": "Thường nối kết quả nhanh: 一到家就睡觉 (về đến nhà là ngủ ngay)."
+  },
+  {
+    "vocabId": "hsk2-0077",
+    "id": 377,
+    "level": 2,
+    "hanzi": "咖啡",
+    "traditional": "咖啡",
+    "pinyin": "kāfēi",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "cà phê",
+    "hanViet": "Ca Phê",
+    "englishDefs": [
+      "(loanword) coffee"
+    ],
+    "memoryTip": "Từ phiên âm tiếng nước ngoài 'coffee', dùng hai chữ có bộ khẩu (口) vì là đồ uống."
+  },
+  {
+    "vocabId": "hsk2-0078",
+    "id": 378,
+    "level": 2,
+    "hanzi": "开始",
+    "traditional": "開始",
+    "pinyin": "kāishǐ",
+    "pos": "动、名",
+    "posVi": "Động từ / Danh từ",
+    "meaningVi": "bắt đầu; sự khởi đầu",
+    "hanViet": "Khai Thủy",
+    "englishDefs": [
+      "to begin",
+      "beginning",
+      "to start"
+    ],
+    "memoryTip": "开 (mở) + 始 (ban đầu) = mở đầu, bắt đầu."
+  },
+  {
+    "vocabId": "hsk2-0079",
+    "id": 379,
+    "level": 2,
+    "hanzi": "开学",
+    "traditional": "開學",
+    "pinyin": "kāixué",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "khai giảng, tựu trường, bắt đầu kỳ học",
+    "hanViet": "Khai Học",
+    "englishDefs": [
+      "(of a student) to start school",
+      "(of a semester) to begin",
+      "(old) to found a school"
+    ],
+    "memoryTip": "开 (mở) + 学 (việc học) = ngày bắt đầu đi học lại."
+  },
+  {
+    "vocabId": "hsk2-0080",
+    "id": 380,
+    "level": 2,
+    "hanzi": "考",
+    "traditional": "攷",
+    "pinyin": "kǎo",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "thi, kiểm tra",
+    "hanViet": "Khảo",
+    "englishDefs": [
+      "to take an exam",
+      "to take an entrance exam for",
+      "to examine"
+    ],
+    "memoryTip": "考 + môn/cấp độ: 考HSK二级 (thi HSK cấp 2)."
+  },
+  {
+    "vocabId": "hsk2-0081",
+    "id": 381,
+    "level": 2,
+    "hanzi": "考试",
+    "traditional": "考試",
+    "pinyin": "kǎoshì",
+    "pos": "动、名",
+    "posVi": "Động từ / Danh từ",
+    "meaningVi": "thi cử; kỳ thi, bài thi",
+    "hanViet": "Khảo Thí",
+    "englishDefs": [
+      "to take an exam",
+      "exam"
+    ],
+    "memoryTip": "Từ ly hợp: 考一次试 (thi một kỳ), 准备考试 (chuẩn bị cho kỳ thi)."
+  },
+  {
+    "vocabId": "hsk2-0082",
+    "id": 382,
+    "level": 2,
+    "hanzi": "可能",
+    "traditional": "可能",
+    "pinyin": "kěnéng",
+    "pos": "形、名、动",
+    "posVi": "Động từ / Phó từ / Danh từ",
+    "meaningVi": "có thể, có lẽ; khả năng",
+    "hanViet": "Khả Năng",
+    "englishDefs": [
+      "might (happen)",
+      "maybe",
+      "possibility"
+    ],
+    "memoryTip": "Biểu thị sự suy đoán (không chắc 100%): 明天可能会下雨 (Ngày mai có lẽ sẽ mưa)."
+  },
+  {
+    "vocabId": "hsk2-0083",
+    "id": 383,
+    "level": 2,
+    "hanzi": "裤子",
+    "traditional": "袴子",
+    "pinyin": "kùzi",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "quần",
+    "hanViet": "Khố Tử",
+    "englishDefs": [
+      "pants",
+      "trousers"
+    ],
+    "memoryTip": "Có bộ y (衤: áo quần) ở bên trái. Lượng từ đi kèm là 条 (一条裤子: một chiếc quần)."
+  },
+  {
+    "vocabId": "hsk2-0084",
+    "id": 384,
+    "level": 2,
+    "hanzi": "快",
+    "traditional": "快",
+    "pinyin": "kuài",
+    "pos": "形、副",
+    "posVi": "Tính từ / Phó từ",
+    "meaningVi": "nhanh; sắp, gần",
+    "hanViet": "Khoái",
+    "englishDefs": [
+      "quick",
+      "rapid",
+      "almost"
+    ],
+    "memoryTip": "Có bộ tâm đứng (忄). Đối nghĩa với 慢 (chậm). 快到了 nghĩa là 'sắp tới nơi rồi'."
+  },
+  {
+    "vocabId": "hsk2-0085",
+    "id": 385,
+    "level": 2,
+    "hanzi": "快乐",
+    "traditional": "快樂",
+    "pinyin": "kuàilè",
+    "pos": "形",
+    "posVi": "Tính từ",
+    "meaningVi": "vui vẻ, hạnh phúc",
+    "hanViet": "Khoái Lạc",
+    "englishDefs": [
+      "happy; joyful"
+    ],
+    "memoryTip": "Hay dùng trong lời chúc: 生日快乐！(Chúc mừng sinh nhật!), 新年快乐！(Chúc mừng năm mới!)."
+  },
+  {
+    "vocabId": "hsk2-0086",
+    "id": 386,
+    "level": 2,
+    "hanzi": "快要",
+    "traditional": "快要",
+    "pinyin": "kuàiyào",
+    "pos": "副",
+    "posVi": "Phó từ",
+    "meaningVi": "sắp sửa, sắp (xảy ra)",
+    "hanViet": "Khoái Yếu",
+    "englishDefs": [
+      "nearly at the point of (doing sth); about to (do sth)"
+    ],
+    "memoryTip": "Mẫu câu: 快要 + Động từ/Sự việc + 了 (快要下雨了: Sắp mưa rồi)."
+  },
+  {
+    "vocabId": "hsk2-0087",
+    "id": 387,
+    "level": 2,
+    "hanzi": "篮球",
+    "traditional": "籃球",
+    "pinyin": "lánqiú",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bóng rổ",
+    "hanViet": "Lam Cầu",
+    "englishDefs": [
+      "basketball"
+    ],
+    "memoryTip": "篮 (cái rổ, bộ trúc 竹) + 球 (quả bóng) = môn bóng ném vào rổ."
+  },
+  {
+    "vocabId": "hsk2-0088",
+    "id": 388,
+    "level": 2,
+    "hanzi": "累",
+    "traditional": "累",
+    "pinyin": "lèi",
+    "pos": "形、动",
+    "posVi": "Tính từ / Động từ",
+    "meaningVi": "mệt, mệt mỏi",
+    "hanViet": "Lũy",
+    "englishDefs": [
+      "tired",
+      "weary",
+      "to strain"
+    ],
+    "memoryTip": "Ruộng (田) trên sợi dây tơ (糸) vất vả kéo cày → cảm thấy mệt mỏi."
+  },
+  {
+    "vocabId": "hsk2-0089",
+    "id": 389,
+    "level": 2,
+    "hanzi": "离",
+    "traditional": "离",
+    "pinyin": "lí",
+    "pos": "动",
+    "posVi": "Động từ / Giới từ",
+    "meaningVi": "cách (khoảng cách); rời khỏi",
+    "hanViet": "Ly",
+    "englishDefs": [
+      "(in giving distances) from",
+      "to leave",
+      "to part from"
+    ],
+    "memoryTip": "Dùng để nói khoảng cách: A 离 B 很远/很近 (A cách B rất xa/gần)."
+  },
+  {
+    "vocabId": "hsk2-0090",
+    "id": 390,
+    "level": 2,
+    "hanzi": "里面",
+    "traditional": "裏面",
+    "pinyin": "lǐmiàn",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bên trong, phía trong",
+    "hanViet": "Lý Diện",
+    "englishDefs": [
+      "inside",
+      "interior"
+    ],
+    "memoryTip": "里 (trong) + 面 (mặt/phía) = bên trong. Đối nghĩa với 外面 (bên ngoài)."
+  },
+  {
+    "vocabId": "hsk2-0091",
+    "id": 391,
+    "level": 2,
+    "hanzi": "楼",
+    "traditional": "樓",
+    "pinyin": "lóu",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "tầng, lầu; tòa nhà",
+    "hanViet": "Lâu",
+    "englishDefs": [
+      "floor",
+      "storied building",
+      "house with more than 1 story"
+    ],
+    "memoryTip": "一楼 (tầng 1), 楼上 (trên lầu), 教学楼 (tòa nhà giảng đường)."
+  },
+  {
+    "vocabId": "hsk2-0092",
+    "id": 392,
+    "level": 2,
+    "hanzi": "路",
+    "traditional": "路",
+    "pinyin": "lù",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "con đường, tuyến đường",
+    "hanViet": "Lộ",
+    "englishDefs": [
+      "road",
+      "route",
+      "journey"
+    ],
+    "memoryTip": "Bộ túc (⻊: chân) bên trái: con đường do bước chân đi mà thành. Lượng từ: 条."
+  },
+  {
+    "vocabId": "hsk2-0093",
+    "id": 393,
+    "level": 2,
+    "hanzi": "路上",
+    "traditional": "路上",
+    "pinyin": "lùshang",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "trên đường, dọc đường",
+    "hanViet": "Lộ Thượng",
+    "englishDefs": [
+      "on the road",
+      "on the way; en route"
+    ],
+    "memoryTip": "路 (đường) + 上 (trên) = đang ở trên đường đi: 我在路上 (Tôi đang trên đường đến)."
+  },
+  {
+    "vocabId": "hsk2-0094",
+    "id": 394,
+    "level": 2,
+    "hanzi": "旅游",
+    "traditional": "旅遊",
+    "pinyin": "lǚyóu",
+    "pos": "动",
+    "posVi": "Động từ / Danh từ",
+    "meaningVi": "du lịch, đi du lịch",
+    "hanViet": "Lữ Du",
+    "englishDefs": [
+      "trip",
+      "journey",
+      "tourism"
+    ],
+    "memoryTip": "旅 (chuyến đi xa) + 游 (dạo chơi) = đi du lịch."
+  },
+  {
+    "vocabId": "hsk2-0095",
+    "id": 395,
+    "level": 2,
+    "hanzi": "绿茶",
+    "traditional": "綠茶",
+    "pinyin": "lǜchá",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "trà xanh, lục trà",
+    "hanViet": "Lục Trà",
+    "englishDefs": [
+      "green tea",
+      "(slang) (of a girl) seemingly innocent and charming but actually calculating and manipulative; a girl who has these qualities"
+    ],
+    "memoryTip": "绿 (màu xanh lá) + 茶 (trà) = trà xanh."
+  },
+  {
+    "vocabId": "hsk2-0096",
+    "id": 396,
+    "level": 2,
+    "hanzi": "绿色",
+    "traditional": "綠色",
+    "pinyin": "lǜsè",
+    "pos": "名、（形）",
+    "posVi": "Danh từ / Tính từ",
+    "meaningVi": "màu xanh lá cây",
+    "hanViet": "Lục Sắc",
+    "englishDefs": [
+      "green"
+    ],
+    "memoryTip": "绿 (bộ mịch 纟: tơ lụa nhuộm xanh) + 色 (màu) = màu xanh lá."
+  },
+  {
+    "vocabId": "hsk2-0097",
+    "id": 397,
+    "level": 2,
+    "hanzi": "慢",
+    "traditional": "慢",
+    "pinyin": "màn",
+    "pos": "形",
+    "posVi": "Tính từ",
+    "meaningVi": "chậm, từ từ",
+    "hanViet": "Mạn",
+    "englishDefs": [
+      "slow"
+    ],
+    "memoryTip": "Đối nghĩa với 快 (nhanh). 慢点儿走 (đi chậm thôi)."
+  },
+  {
+    "vocabId": "hsk2-0098",
+    "id": 398,
+    "level": 2,
+    "hanzi": "没意思",
+    "traditional": "沒意思",
+    "pinyin": "méi yìsi",
+    "pos": "",
+    "posVi": "Cụm từ",
+    "meaningVi": "nhàm chán, vô vị, không thú vị",
+    "hanViet": "Một Ý Tư",
+    "englishDefs": [
+      "boring",
+      "of no interest"
+    ],
+    "memoryTip": "没 (không có) + 意思 (ý nghĩa/thú vị) = chán, không hay."
+  },
+  {
+    "vocabId": "hsk2-0099",
+    "id": 399,
+    "level": 2,
+    "hanzi": "每",
+    "traditional": "每",
+    "pinyin": "měi",
+    "pos": "代、（副）",
+    "posVi": "Đại từ",
+    "meaningVi": "mỗi, mọi",
+    "hanViet": "Mỗi",
+    "englishDefs": [
+      "each",
+      "every"
+    ],
+    "memoryTip": "每天 (mỗi ngày), 每个人 (mỗi người), 每周 (mỗi tuần)."
+  },
+  {
+    "vocabId": "hsk2-0100",
+    "id": 400,
+    "level": 2,
+    "hanzi": "门",
+    "traditional": "門",
+    "pinyin": "mén",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "cửa, cổng",
+    "hanViet": "Môn",
+    "englishDefs": [
+      "door",
+      "gate",
+      "gateway"
+    ],
+    "memoryTip": "Chữ tượng hình vẽ hai cánh cửa đối xứng nhau."
+  },
+  {
+    "vocabId": "hsk2-0101",
+    "id": 401,
+    "level": 2,
+    "hanzi": "门口",
+    "traditional": "門口",
+    "pinyin": "ménkǒu",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "cửa ra vào, trước cổng",
+    "hanViet": "Môn Khẩu",
+    "englishDefs": [
+      "doorway",
+      "gate"
+    ],
+    "memoryTip": "门 (cửa) + 口 (miệng/lối) = ngay trước cửa, cổng vào."
+  },
+  {
+    "vocabId": "hsk2-0102",
+    "id": 402,
+    "level": 2,
+    "hanzi": "门票",
+    "traditional": "門票",
+    "pinyin": "ménpiào",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "vé vào cửa, vé tham quan",
+    "hanViet": "Môn Phiếu",
+    "englishDefs": [
+      "ticket (for theater, cinema etc)"
+    ],
+    "memoryTip": "门 (cổng) + 票 (vé) = vé mua ở cổng để vào rạp, công viên, bảo tàng."
+  },
+  {
+    "vocabId": "hsk2-0103",
+    "id": 403,
+    "level": 2,
+    "hanzi": "面",
+    "traditional": "面",
+    "pinyin": "miàn",
+    "pos": "后缀、（动、名、量）",
+    "posVi": "Hậu tố / Danh từ / Lượng từ",
+    "meaningVi": "mặt, phía (hậu tố phương vị); mì, bột",
+    "hanViet": "Diện / Miến",
+    "englishDefs": [
+      "surface",
+      "noodles",
+      "face"
+    ],
+    "memoryTip": "Đứng sau từ phương vị: 前面 (phía trước), 后面 (phía sau), 上面 (bên trên); cũng có nghĩa là mì sợi."
+  },
+  {
+    "vocabId": "hsk2-0104",
+    "id": 404,
+    "level": 2,
+    "hanzi": "名",
+    "traditional": "名",
+    "pinyin": "míng",
+    "pos": "名、量",
+    "posVi": "Danh từ / Lượng từ",
+    "meaningVi": "tên, danh tiếng; thứ bậc; (lượng từ cho người)",
+    "hanViet": "Danh",
+    "englishDefs": [
+      "name",
+      "classifier for people",
+      "place (e.g. among winners)"
+    ],
+    "memoryTip": "Dùng chỉ thứ hạng (第一名: hạng nhất) hoặc lượng từ trang trọng cho học sinh, nhân viên (三名学生)."
+  },
+  {
+    "vocabId": "hsk2-0105",
+    "id": 405,
+    "level": 2,
+    "hanzi": "拿",
+    "traditional": "㧱",
+    "pinyin": "ná",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "cầm, nắm, lấy, mang",
+    "hanViet": "Nã",
+    "englishDefs": [
+      "to take",
+      "to hold",
+      "to seize"
+    ],
+    "memoryTip": "合 (hợp lại) trên 手 (bàn tay): các ngón tay chụm lại để cầm, nắm đồ vật."
+  },
+  {
+    "vocabId": "hsk2-0106",
+    "id": 406,
+    "level": 2,
+    "hanzi": "那么",
+    "traditional": "那麼",
+    "pinyin": "nàme",
+    "pos": "代、连",
+    "posVi": "Đại từ / Liên từ",
+    "meaningVi": "như thế, đến mức đó; vậy thì",
+    "hanViet": "Na Ma",
+    "englishDefs": [
+      "like that; in that way; to that extent",
+      "(before a number) ... or so; about ...",
+      "then; in that case"
+    ],
+    "memoryTip": "Đặt trước tính từ để chỉ mức độ (那么远: xa thế cơ à), hoặc đầu câu nghĩa là 'vậy thì'."
+  },
+  {
+    "vocabId": "hsk2-0107",
+    "id": 407,
+    "level": 2,
+    "hanzi": "那样",
+    "traditional": "那樣",
+    "pinyin": "nàyàng",
+    "pos": "代",
+    "posVi": "Đại từ",
+    "meaningVi": "như thế, kiểu đó",
+    "hanViet": "Na Dạng",
+    "englishDefs": [
+      "that kind",
+      "that sort"
+    ],
+    "memoryTip": "那 (đó) + 样 (kiểu dáng) = kiểu như vậy. Đối ứng với 这样 (như thế này)."
+  },
+  {
+    "vocabId": "hsk2-0108",
+    "id": 408,
+    "level": 2,
+    "hanzi": "奶茶",
+    "traditional": "奶茶",
+    "pinyin": "nǎichá",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "trà sữa",
+    "hanViet": "Nãi Trà",
+    "englishDefs": [
+      "milk tea"
+    ],
+    "memoryTip": "奶 (sữa) + 茶 (trà) = trà pha sữa (trà sữa)."
+  },
+  {
+    "vocabId": "hsk2-0109",
+    "id": 409,
+    "level": 2,
+    "hanzi": "奶奶",
+    "traditional": "奶奶",
+    "pinyin": "nǎinai",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bà nội",
+    "hanViet": "Nãi Nãi",
+    "englishDefs": [
+      "grandma (father's mother)"
+    ],
+    "memoryTip": "Bộ nữ (女) đứng đầu: bà nội (mẹ của bố). Đối ứng với 爷爷 (ông nội)."
+  },
+  {
+    "vocabId": "hsk2-0110",
+    "id": 410,
+    "level": 2,
+    "hanzi": "男孩儿",
+    "traditional": "男孩兒",
+    "pinyin": "nánháir",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bé trai, cậu bé",
+    "hanViet": "Nam Hài Nhi",
+    "englishDefs": [
+      "boy"
+    ],
+    "memoryTip": "男 (nam) + 孩儿 (đứa trẻ) = cậu bé, con trai."
+  },
+  {
+    "vocabId": "hsk2-0111",
+    "id": 411,
+    "level": 2,
+    "hanzi": "鸟",
+    "traditional": "鳥",
+    "pinyin": "niǎo",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "con chim",
+    "hanViet": "Điểu",
+    "englishDefs": [
+      "bird",
+      "\"bird\" radical in Chinese characters (Kangxi radical 196)",
+      "(dialect) to pay attention to"
+    ],
+    "memoryTip": "Chữ tượng hình giống con chim có mỏ, mắt và chiếc đuôi."
+  },
+  {
+    "vocabId": "hsk2-0112",
+    "id": 412,
+    "level": 2,
+    "hanzi": "女孩儿",
+    "traditional": "女孩兒",
+    "pinyin": "nǚháir",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bé gái, cô bé",
+    "hanViet": "Nữ Hài Nhi",
+    "englishDefs": [
+      "girl; lass"
+    ],
+    "memoryTip": "女 (nữ) + 孩儿 (đứa trẻ) = cô bé, bé gái."
+  },
+  {
+    "vocabId": "hsk2-0113",
+    "id": 413,
+    "level": 2,
+    "hanzi": "旁边",
+    "traditional": "旁邊",
+    "pinyin": "pángbiān",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bên cạnh, kế bên",
+    "hanViet": "Bàng Biên",
+    "englishDefs": [
+      "side; adjacent place"
+    ],
+    "memoryTip": "旁 (bên) + 边 (phía) = ngay sát bên cạnh."
+  },
+  {
+    "vocabId": "hsk2-0114",
+    "id": 414,
+    "level": 2,
+    "hanzi": "跑",
+    "traditional": "跑",
+    "pinyin": "pǎo",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "chạy",
+    "hanViet": "Bào",
+    "englishDefs": [
+      "to run",
+      "to run away",
+      "to escape"
+    ],
+    "memoryTip": "Bộ túc (⻊: chân) bên trái: dùng chân để chạy nhanh."
+  },
+  {
+    "vocabId": "hsk2-0115",
+    "id": 415,
+    "level": 2,
+    "hanzi": "跑步",
+    "traditional": "跑步",
+    "pinyin": "pǎobù",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "chạy bộ (tập thể dục)",
+    "hanViet": "Bào Bộ",
+    "englishDefs": [
+      "to run",
+      "to jog",
+      "(military) to march at the double"
+    ],
+    "memoryTip": "跑 (chạy) + 步 (bước chân) = môn chạy bộ rèn luyện sức khỏe."
+  },
+  {
+    "vocabId": "hsk2-0116",
+    "id": 416,
+    "level": 2,
+    "hanzi": "票",
+    "traditional": "票",
+    "pinyin": "piào",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "vé (tàu, xe, xem phim...)",
+    "hanViet": "Phiếu",
+    "englishDefs": [
+      "ticket",
+      "ballot",
+      "banknote"
+    ],
+    "memoryTip": "买票 (mua vé), 车票 (vé xe), 电影票 (vé xem phim)."
+  },
+  {
+    "vocabId": "hsk2-0117",
+    "id": 417,
+    "level": 2,
+    "hanzi": "妻子",
+    "traditional": "妻子",
+    "pinyin": "qīzi",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "vợ",
+    "hanViet": "Thê Tử",
+    "englishDefs": [
+      "wife"
+    ],
+    "memoryTip": "Cách gọi trang trọng, lịch sự chỉ người vợ. Đối ứng với 丈夫 (chồng)."
+  },
+  {
+    "vocabId": "hsk2-0118",
+    "id": 418,
+    "level": 2,
+    "hanzi": "起来",
+    "traditional": "起來",
+    "pinyin": "qǐlái",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "đứng dậy, ngồi dậy; bắt đầu (bổ ngữ xu hướng)",
+    "hanViet": "Khởi Lai",
+    "englishDefs": [
+      "to stand up; to get up"
+    ],
+    "memoryTip": "站起来 (đứng lên), 笑起来 (bật cười)."
+  },
+  {
+    "vocabId": "hsk2-0119",
+    "id": 419,
+    "level": 2,
+    "hanzi": "前面",
+    "traditional": "前面",
+    "pinyin": "qiánmiàn",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "phía trước, đằng trước",
+    "hanViet": "Tiền Diện",
+    "englishDefs": [
+      "in front",
+      "ahead",
+      "preceding"
+    ],
+    "memoryTip": "前 (trước) + 面 (mặt/phía) = phía trước."
+  },
+  {
+    "vocabId": "hsk2-0120",
+    "id": 420,
+    "level": 2,
+    "hanzi": "晴",
+    "traditional": "晴",
+    "pinyin": "qíng",
+    "pos": "形",
+    "posVi": "Tính từ",
+    "meaningVi": "nắng ráo, quang đãng (thời tiết)",
+    "hanViet": "Tình",
+    "englishDefs": [
+      "clear",
+      "fine (weather)"
+    ],
+    "memoryTip": "Có bộ nhật (日: mặt trời) ở bên trái → bầu trời có nắng, tạnh ráo (晴天)."
+  },
+  {
+    "vocabId": "hsk2-0121",
+    "id": 421,
+    "level": 2,
+    "hanzi": "球",
+    "traditional": "毬",
+    "pinyin": "qiú",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "quả bóng, trái banh",
+    "hanViet": "Cầu",
+    "englishDefs": [
+      "ball",
+      "ball game",
+      "sphere"
+    ],
+    "memoryTip": "Kết hợp với tên môn thể thao: 篮球 (bóng rổ), 足球 (bóng đá), 打球 (chơi bóng)."
+  },
+  {
+    "vocabId": "hsk2-0122",
+    "id": 422,
+    "level": 2,
+    "hanzi": "让",
+    "traditional": "讓",
+    "pinyin": "ràng",
+    "pos": "动、（介）",
+    "posVi": "Động từ / Giới từ",
+    "meaningVi": "bảo, để cho, nhường, khiến",
+    "hanViet": "Nhượng",
+    "englishDefs": [
+      "to let sb do sth",
+      "to make sb (feel sad etc)",
+      "to have sb do sth"
+    ],
+    "memoryTip": "Câu kiêm ngữ: A 让 B + làm gì (妈妈让我早点儿睡: Mẹ bảo tôi đi ngủ sớm)."
+  },
+  {
+    "vocabId": "hsk2-0123",
+    "id": 423,
+    "level": 2,
+    "hanzi": "肉",
+    "traditional": "肉",
+    "pinyin": "ròu",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "thịt",
+    "hanViet": "Nhục",
+    "englishDefs": [
+      "meat",
+      "flesh",
+      "pulp (of a fruit)"
+    ],
+    "memoryTip": "Hình miếng thịt treo trên móc. 牛肉 (thịt bò), 猪肉 (thịt heo)."
+  },
+  {
+    "vocabId": "hsk2-0124",
+    "id": 424,
+    "level": 2,
+    "hanzi": "商场",
+    "traditional": "商場",
+    "pinyin": "shāngchǎng",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "trung tâm thương mại, siêu thị lớn",
+    "hanViet": "Thương Trường",
+    "englishDefs": [
+      "shopping mall",
+      "emporium",
+      "shopping center"
+    ],
+    "memoryTip": "商 (thương mại) + 场 (khu vực rộng) = nơi mua sắm lớn."
+  },
+  {
+    "vocabId": "hsk2-0125",
+    "id": 425,
+    "level": 2,
+    "hanzi": "上来",
+    "traditional": "上來",
+    "pinyin": "shànglái",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "đi lên (hướng về phía người nói ở trên)",
+    "hanViet": "Thượng Lai",
+    "englishDefs": [
+      "to come up",
+      "to approach",
+      "(after a verb: successfully doing something)"
+    ],
+    "memoryTip": "Người nói đang đứng trên lầu gọi bạn: 你快上来吧 (Cậu mau lên đây đi)."
+  },
+  {
+    "vocabId": "hsk2-0126",
+    "id": 426,
+    "level": 2,
+    "hanzi": "上面",
+    "traditional": "上面",
+    "pinyin": "shàngmiàn",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bên trên, phía trên",
+    "hanViet": "Thượng Diện",
+    "englishDefs": [
+      "on top of",
+      "above-mentioned"
+    ],
+    "memoryTip": "上 (trên) + 面 (mặt) = mặt trên, phía trên."
+  },
+  {
+    "vocabId": "hsk2-0127",
+    "id": 427,
+    "level": 2,
+    "hanzi": "上去",
+    "traditional": "上去",
+    "pinyin": "shàngqù",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "đi lên (rời xa người nói ở dưới)",
+    "hanViet": "Thượng Khứ",
+    "englishDefs": [
+      "to go up"
+    ],
+    "memoryTip": "Người nói ở tầng dưới: 我们上去看看 (Chúng ta lên trên xem thử đi)."
+  },
+  {
+    "vocabId": "hsk2-0128",
+    "id": 428,
+    "level": 2,
+    "hanzi": "上网",
+    "traditional": "上網",
+    "pinyin": "shàngwǎng",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "lên mạng, truy cập Internet",
+    "hanViet": "Thượng Võng",
+    "englishDefs": [
+      "to go online",
+      "to connect to the Internet",
+      "(of a document etc) to be uploaded to the Internet"
+    ],
+    "memoryTip": "上 (lên) + 网 (mạng lưới) = lướt web, vào mạng."
+  },
+  {
+    "vocabId": "hsk2-0129",
+    "id": 429,
+    "level": 2,
+    "hanzi": "身体",
+    "traditional": "身體",
+    "pinyin": "shēntǐ",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "cơ thể, sức khỏe",
+    "hanViet": "Thân Thể",
+    "englishDefs": [
+      "the body",
+      "one's health"
+    ],
+    "memoryTip": "Chúc sức khỏe hay nói: 祝你身体健康！(Chúc bạn sức khỏe dồi dào!)."
+  },
+  {
+    "vocabId": "hsk2-0130",
+    "id": 430,
+    "level": 2,
+    "hanzi": "生日",
+    "traditional": "生日",
+    "pinyin": "shēngrì",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "ngày sinh nhật",
+    "hanViet": "Sinh Nhật",
+    "englishDefs": [
+      "birthday"
+    ],
+    "memoryTip": "生 (sinh ra) + 日 (ngày) = ngày sinh nhật."
+  },
+  {
+    "vocabId": "hsk2-0131",
+    "id": 431,
+    "level": 2,
+    "hanzi": "时",
+    "traditional": "旹",
+    "pinyin": "shí",
+    "pos": "名、（量）",
+    "posVi": "Danh từ / Lượng từ",
+    "meaningVi": "lúc, khi; giờ, thời gian",
+    "hanViet": "Thời",
+    "englishDefs": [
+      "when",
+      "time",
+      "o'clock"
+    ],
+    "memoryTip": "Có bộ nhật (日: mặt trời) và 寸 (tấc thời gian) → 有时 (đôi khi), 小时 (tiếng đồng hồ), 走时 (lúc đi)."
+  },
+  {
+    "vocabId": "hsk2-0132",
+    "id": 432,
+    "level": 2,
+    "hanzi": "事情",
+    "traditional": "事情",
+    "pinyin": "shìqing",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "sự việc, công việc, chuyện",
+    "hanViet": "Sự Tình",
+    "englishDefs": [
+      "affair; matter; thing; business"
+    ],
+    "memoryTip": "Đọc thanh nhẹ ở chữ 情 (shìqing). 有事情 (có việc bận)."
+  },
+  {
+    "vocabId": "hsk2-0133",
+    "id": 433,
+    "level": 2,
+    "hanzi": "手",
+    "traditional": "手",
+    "pinyin": "shǒu",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bàn tay, tay",
+    "hanViet": "Thủ",
+    "englishDefs": [
+      "hand",
+      "(formal) to hold",
+      "person engaged in certain types of work"
+    ],
+    "memoryTip": "Chữ tượng hình giống bàn tay xòe các ngón. 洗手 (rửa tay), 手机 (điện thoại cầm tay)."
+  },
+  {
+    "vocabId": "hsk2-0134",
+    "id": 434,
+    "level": 2,
+    "hanzi": "手表",
+    "traditional": "手錶",
+    "pinyin": "shǒubiǎo",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "đồng hồ đeo tay",
+    "hanViet": "Thủ Biểu",
+    "englishDefs": [
+      "wristwatch"
+    ],
+    "memoryTip": "手 (tay) + 表 (mặt đồng hồ) = đồng hồ đeo trên tay."
+  },
+  {
+    "vocabId": "hsk2-0135",
+    "id": 435,
+    "level": 2,
+    "hanzi": "书包",
+    "traditional": "書包",
+    "pinyin": "shūbāo",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "cặp sách, ba lô đi học",
+    "hanViet": "Thư Bao",
+    "englishDefs": [
+      "schoolbag",
+      "satchel",
+      "bookbag"
+    ],
+    "memoryTip": "书 (sách) + 包 (túi) = chiếc cặp dùng để đựng sách vở."
+  },
+  {
+    "vocabId": "hsk2-0136",
+    "id": 436,
+    "level": 2,
+    "hanzi": "舒服",
+    "traditional": "舒服",
+    "pinyin": "shūfu",
+    "pos": "形",
+    "posVi": "Tính từ",
+    "meaningVi": "thoải mái, dễ chịu, khỏe khoắn",
+    "hanViet": "Thư Phục",
+    "englishDefs": [
+      "comfortable",
+      "feeling well"
+    ],
+    "memoryTip": "Dùng cho cảm giác cơ thể (不舒服: không khỏe/khó chịu) hoặc không gian dễ chịu."
+  },
+  {
+    "vocabId": "hsk2-0137",
+    "id": 437,
+    "level": 2,
+    "hanzi": "送",
+    "traditional": "送",
+    "pinyin": "sòng",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "tặng, gửi, tiễn, đưa",
+    "hanViet": "Tống",
+    "englishDefs": [
+      "to send; to deliver; to transmit",
+      "to give (as a present)",
+      "to accompany; to go along with"
+    ],
+    "memoryTip": "送礼物 (tặng quà), 送朋友去机场 (tiễn bạn ra sân bay)."
+  },
+  {
+    "vocabId": "hsk2-0138",
+    "id": 438,
+    "level": 2,
+    "hanzi": "虽然",
+    "traditional": "雖然",
+    "pinyin": "suīrán",
+    "pos": "连",
+    "posVi": "Liên từ",
+    "meaningVi": "tuy, mặc dù",
+    "hanViet": "Tuy Nhiên",
+    "englishDefs": [
+      "although; even though (often used correlatively with 可是 or 但是 etc)"
+    ],
+    "memoryTip": "Luôn đi kèm với 但是 hoặc 还是 ở vế sau: 虽然..., 但是... (Tuy..., nhưng...)."
+  },
+  {
+    "vocabId": "hsk2-0139",
+    "id": 439,
+    "level": 2,
+    "hanzi": "所以",
+    "traditional": "所以",
+    "pinyin": "suǒyǐ",
+    "pos": "连",
+    "posVi": "Liên từ",
+    "meaningVi": "cho nên, vì vậy",
+    "hanViet": "Sở Dĩ",
+    "englishDefs": [
+      "so",
+      "therefore",
+      "as a result"
+    ],
+    "memoryTip": "Đi cặp với 因为 (bởi vì): 因为..., 所以... (Vì..., cho nên...)."
+  },
+  {
+    "vocabId": "hsk2-0140",
+    "id": 440,
+    "level": 2,
+    "hanzi": "疼",
+    "traditional": "疼",
+    "pinyin": "téng",
+    "pos": "形、（动）",
+    "posVi": "Tính từ / Động từ",
+    "meaningVi": "đau, nhức; thương yêu",
+    "hanViet": "Đông",
+    "englishDefs": [
+      "(it) hurts; sore",
+      "to love dearly"
+    ],
+    "memoryTip": "Có bộ nạch (疒: bệnh tật) bao bên ngoài: 头疼 (đau đầu), 牙疼 (đau răng)."
+  },
+  {
+    "vocabId": "hsk2-0141",
+    "id": 441,
+    "level": 2,
+    "hanzi": "踢",
+    "traditional": "踢",
+    "pinyin": "tī",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "đá (bóng), sút",
+    "hanViet": "Thích",
+    "englishDefs": [
+      "to kick",
+      "to play (e.g. soccer)",
+      "(slang) butch (in a lesbian relationship)"
+    ],
+    "memoryTip": "Có bộ túc (⻊: chân) bên trái: 踢足球 (đá bóng)."
+  },
+  {
+    "vocabId": "hsk2-0142",
+    "id": 442,
+    "level": 2,
+    "hanzi": "题",
+    "traditional": "題",
+    "pinyin": "tí",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "câu hỏi (đề thi), bài tập, chủ đề",
+    "hanViet": "Đề",
+    "englishDefs": [
+      "exam question",
+      "problem for discussion",
+      "topic"
+    ],
+    "memoryTip": "这道题太难了 (Câu hỏi/bài tập này khó quá)."
+  },
+  {
+    "vocabId": "hsk2-0143",
+    "id": 443,
+    "level": 2,
+    "hanzi": "条",
+    "traditional": "條",
+    "pinyin": "tiáo",
+    "pos": "量、（名）",
+    "posVi": "Lượng từ",
+    "meaningVi": "chiếc, con, cái (lượng từ cho vật dài, mềm như quần, đường, cá)",
+    "hanViet": "Điều",
+    "englishDefs": [
+      "classifier for long, thin things",
+      "item",
+      "strip"
+    ],
+    "memoryTip": "一条路 (một con đường), 一条裤子 (một chiếc quần), 一条鱼 (một con cá)."
+  },
+  {
+    "vocabId": "hsk2-0144",
+    "id": 444,
+    "level": 2,
+    "hanzi": "跳舞",
+    "traditional": "跳舞",
+    "pinyin": "tiàowǔ",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "nhảy múa, khiêu vũ",
+    "hanViet": "Khiêu Vũ",
+    "englishDefs": [
+      "to dance"
+    ],
+    "memoryTip": "跳 (nhảy bằng chân ⻊) + 舞 (múa) = nhảy múa."
+  },
+  {
+    "vocabId": "hsk2-0145",
+    "id": 445,
+    "level": 2,
+    "hanzi": "头",
+    "traditional": "頭",
+    "pinyin": "tóu",
+    "pos": "名、（量）、（形）",
+    "posVi": "Danh từ",
+    "meaningVi": "cái đầu; phần đầu",
+    "hanViet": "Đầu",
+    "englishDefs": [
+      "head",
+      "end",
+      "the top"
+    ],
+    "memoryTip": "头疼 (đau đầu), 头发 (tóc)."
+  },
+  {
+    "vocabId": "hsk2-0146",
+    "id": 446,
+    "level": 2,
+    "hanzi": "外国",
+    "traditional": "外國",
+    "pinyin": "wàiguó",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "nước ngoài",
+    "hanViet": "Ngoại Quốc",
+    "englishDefs": [
+      "foreign country"
+    ],
+    "memoryTip": "外 (bên ngoài) + 国 (quốc gia) = nước ngoài."
+  },
+  {
+    "vocabId": "hsk2-0147",
+    "id": 447,
+    "level": 2,
+    "hanzi": "外面",
+    "traditional": "外面",
+    "pinyin": "wàimiàn",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bên ngoài, phía ngoài",
+    "hanViet": "Ngoại Diện",
+    "englishDefs": [
+      "outside",
+      "surface",
+      "exterior"
+    ],
+    "memoryTip": "外 (ngoài) + 面 (phía/mặt) = bên ngoài. Đối nghĩa với 里面 (bên trong)."
+  },
+  {
+    "vocabId": "hsk2-0148",
+    "id": 448,
+    "level": 2,
+    "hanzi": "完",
+    "traditional": "完",
+    "pinyin": "wán",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "xong, hoàn thành, hết",
+    "hanViet": "Hoàn",
+    "englishDefs": [
+      "to finish",
+      "to be over",
+      "whole"
+    ],
+    "memoryTip": "Thường làm bổ ngữ kết quả sau động từ: 做完 (làm xong), 吃完 (ăn hết), 看完 (xem xong)."
+  },
+  {
+    "vocabId": "hsk2-0149",
+    "id": 449,
+    "level": 2,
+    "hanzi": "万",
+    "traditional": "万",
+    "pinyin": "wàn",
+    "pos": "数",
+    "posVi": "Số từ",
+    "meaningVi": "vạn, mười nghìn (10.000)",
+    "hanViet": "Vạn",
+    "englishDefs": [
+      "ten thousand",
+      "a great number"
+    ],
+    "memoryTip": "Tiếng Trung đếm theo đơn vị 4 số 0: 一万 = 10.000, 两万 = 20.000."
+  },
+  {
+    "vocabId": "hsk2-0150",
+    "id": 450,
+    "level": 2,
+    "hanzi": "往",
+    "traditional": "往",
+    "pinyin": "wǎng",
+    "pos": "动、介",
+    "posVi": "Giới từ / Động từ",
+    "meaningVi": "về phía, hướng về",
+    "hanViet": "Vãng",
+    "englishDefs": [
+      "towards",
+      "to",
+      "to go (in a direction)"
+    ],
+    "memoryTip": "Chỉ đường rất hay dùng: 往前走 (đi thẳng về phía trước), 往左拐 (rẽ sang trái)."
+  },
+  {
+    "vocabId": "hsk2-0151",
+    "id": 451,
+    "level": 2,
+    "hanzi": "网上",
+    "traditional": "網上",
+    "pinyin": "wǎngshang",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "trên mạng, trực tuyến",
+    "hanViet": "Võng Thượng",
+    "englishDefs": [
+      "online"
+    ],
+    "memoryTip": "网 (mạng) + 上 (trên) = ở trên mạng (在网上买东西: mua đồ online)."
+  },
+  {
+    "vocabId": "hsk2-0152",
+    "id": 452,
+    "level": 2,
+    "hanzi": "忘",
+    "traditional": "忘",
+    "pinyin": "wàng",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "quên, bỏ quên",
+    "hanViet": "Vong",
+    "englishDefs": [
+      "to forget",
+      "to overlook",
+      "to neglect"
+    ],
+    "memoryTip": "亡 (mất đi) ở trên 心 (trái tim/tâm trí): mất khỏi trí nhớ → quên."
+  },
+  {
+    "vocabId": "hsk2-0153",
+    "id": 453,
+    "level": 2,
+    "hanzi": "位",
+    "traditional": "位",
+    "pinyin": "wèi",
+    "pos": "量",
+    "posVi": "Lượng từ",
+    "meaningVi": "vị (lượng từ lịch sự chỉ người)",
+    "hanViet": "Vị",
+    "englishDefs": [
+      "classifier for people (honorific)",
+      "seat",
+      "position"
+    ],
+    "memoryTip": "Bộ nhân đứng (亻) + 立 (đứng): lượng từ tôn kính cho người (这位老师: vị thầy giáo này)."
+  },
+  {
+    "vocabId": "hsk2-0154",
+    "id": 454,
+    "level": 2,
+    "hanzi": "为什么",
+    "traditional": "為什麼",
+    "pinyin": "wèi shénme",
+    "pos": "",
+    "posVi": "Đại từ nghi vấn",
+    "meaningVi": "tại sao, vì sao",
+    "hanViet": "Vị Thập Ma",
+    "englishDefs": [
+      "why?",
+      "for what reason?"
+    ],
+    "memoryTip": "为 (vì) + 什么 (cái gì) = vì cái gì → tại sao."
+  },
+  {
+    "vocabId": "hsk2-0155",
+    "id": 455,
+    "level": 2,
+    "hanzi": "希望",
+    "traditional": "希望",
+    "pinyin": "xīwàng",
+    "pos": "动",
+    "posVi": "Động từ / Danh từ",
+    "meaningVi": "hy vọng, mong muốn",
+    "hanViet": "Hy Vọng",
+    "englishDefs": [
+      "to hope",
+      "a hope; a wish"
+    ],
+    "memoryTip": "我希望... (Tôi hy vọng...). Có thể dùng với động từ hoặc mệnh đề phía sau."
+  },
+  {
+    "vocabId": "hsk2-0156",
+    "id": 456,
+    "level": 2,
+    "hanzi": "洗",
+    "traditional": "洗",
+    "pinyin": "xǐ",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "rửa, giặt, gội, tắm",
+    "hanViet": "Tẩy",
+    "englishDefs": [
+      "to wash; to bathe",
+      "to develop (photographs)",
+      "to shuffle (cards etc)"
+    ],
+    "memoryTip": "Có bộ ba chấm thủy (氵: nước) bên trái: 洗手 (rửa tay), 洗衣服 (giặt quần áo)."
+  },
+  {
+    "vocabId": "hsk2-0157",
+    "id": 457,
+    "level": 2,
+    "hanzi": "洗手间",
+    "traditional": "洗手間",
+    "pinyin": "xǐshǒujiān",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "nhà vệ sinh, phòng rửa tay",
+    "hanViet": "Tẩy Thủ Gian",
+    "englishDefs": [
+      "toilet",
+      "lavatory",
+      "washroom"
+    ],
+    "memoryTip": "洗 (rửa) + 手 (tay) + 间 (phòng) = cách nói lịch sự cho nhà vệ sinh."
+  },
+  {
+    "vocabId": "hsk2-0158",
+    "id": 458,
+    "level": 2,
+    "hanzi": "下来",
+    "traditional": "下來",
+    "pinyin": "xiàlái",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "đi xuống (hướng về phía người nói ở dưới)",
+    "hanViet": "Hạ Lai",
+    "englishDefs": [
+      "to come down",
+      "(after a verb) down toward the speaker",
+      "(after a verb) completion or settling"
+    ],
+    "memoryTip": "Người nói ở dưới gọi bạn trên lầu: 你下来吧 (Cậu xuống đây đi)."
+  },
+  {
+    "vocabId": "hsk2-0159",
+    "id": 459,
+    "level": 2,
+    "hanzi": "下面",
+    "traditional": "下面",
+    "pinyin": "xiàmiàn",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bên dưới, phía dưới; tiếp theo",
+    "hanViet": "Hạ Diện",
+    "englishDefs": [
+      "under",
+      "below",
+      "next"
+    ],
+    "memoryTip": "下 (dưới) + 面 (mặt/phía) = phía dưới. Đối nghĩa với 上面 (bên trên)."
+  },
+  {
+    "vocabId": "hsk2-0160",
+    "id": 460,
+    "level": 2,
+    "hanzi": "下去",
+    "traditional": "下去",
+    "pinyin": "xiàqù",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "đi xuống (rời xa người nói ở trên); tiếp tục",
+    "hanViet": "Hạ Khứ",
+    "englishDefs": [
+      "to go down",
+      "to continue",
+      "to descend"
+    ],
+    "memoryTip": "下 (xuống) + 去 (đi xa người nói) = xuống dưới kia; đứng sau động từ nghĩa là 'tiếp tục'."
+  },
+  {
+    "vocabId": "hsk2-0161",
+    "id": 461,
+    "level": 2,
+    "hanzi": "小孩儿",
+    "traditional": "小孩兒",
+    "pinyin": "xiǎoháir",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "trẻ em, em bé, đứa trẻ",
+    "hanViet": "Tiểu Hài Nhi",
+    "englishDefs": [
+      "child"
+    ],
+    "memoryTip": "小 (nhỏ) + 孩儿 (đứa trẻ) = đứa bé, trẻ nhỏ."
+  },
+  {
+    "vocabId": "hsk2-0162",
+    "id": 462,
+    "level": 2,
+    "hanzi": "小时候",
+    "traditional": "小時候",
+    "pinyin": "xiǎoshíhou",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "hồi nhỏ, thời thơ ấu",
+    "hanViet": "Tiểu Thời Hậu",
+    "englishDefs": [
+      "in one's childhood"
+    ],
+    "memoryTip": "小 (nhỏ) + 时候 (lúc/khi) = lúc còn nhỏ."
+  },
+  {
+    "vocabId": "hsk2-0163",
+    "id": 463,
+    "level": 2,
+    "hanzi": "笑",
+    "traditional": "咲",
+    "pinyin": "xiào",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "cười, mỉm cười",
+    "hanViet": "Tiếu",
+    "englishDefs": [
+      "to laugh; to smile",
+      "to laugh at"
+    ],
+    "memoryTip": "Đôi mắt híp lại như hai lá trúc (⺮) ở trên khi đang mỉm cười."
+  },
+  {
+    "vocabId": "hsk2-0164",
+    "id": 464,
+    "level": 2,
+    "hanzi": "姓",
+    "traditional": "姓",
+    "pinyin": "xìng",
+    "pos": "名、动",
+    "posVi": "Danh từ / Động từ",
+    "meaningVi": "họ (tên họ); mang họ",
+    "hanViet": "Tính",
+    "englishDefs": [
+      "family name; surname",
+      "to be surnamed ..."
+    ],
+    "memoryTip": "Bộ nữ (女) + 生 (sinh): thời mẫu hệ xưa họ lấy theo mẹ. 您贵姓？(Quý danh/Họ của ngài là gì?)."
+  },
+  {
+    "vocabId": "hsk2-0165",
+    "id": 465,
+    "level": 2,
+    "hanzi": "姓名",
+    "traditional": "姓名",
+    "pinyin": "xìngmíng",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "họ và tên",
+    "hanViet": "Tính Danh",
+    "englishDefs": [
+      "surname and given name; full name"
+    ],
+    "memoryTip": "姓 (họ) + 名 (tên) = họ và tên đầy đủ (hay gặp trên giấy tờ, mẫu đăng ký)."
+  },
+  {
+    "vocabId": "hsk2-0166",
+    "id": 466,
+    "level": 2,
+    "hanzi": "颜色",
+    "traditional": "顏色",
+    "pinyin": "yánsè",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "màu sắc",
+    "hanViet": "Nhan Sắc",
+    "englishDefs": [
+      "color",
+      "countenance",
+      "appearance"
+    ],
+    "memoryTip": "颜 (diện mạo) + 色 (màu) = màu sắc (你喜欢什么颜色？)."
+  },
+  {
+    "vocabId": "hsk2-0167",
+    "id": 467,
+    "level": 2,
+    "hanzi": "眼睛",
+    "traditional": "眼睛",
+    "pinyin": "yǎnjing",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "đôi mắt, con mắt",
+    "hanViet": "Nhãn Tình",
+    "englishDefs": [
+      "eye"
+    ],
+    "memoryTip": "Cả hai chữ đều có bộ mục (目: con mắt) ở bên trái."
+  },
+  {
+    "vocabId": "hsk2-0168",
+    "id": 468,
+    "level": 2,
+    "hanzi": "药",
+    "traditional": "葯",
+    "pinyin": "yào",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "thuốc",
+    "hanViet": "Dược",
+    "englishDefs": [
+      "medicine, drug",
+      "chemical used for a specific purpose"
+    ],
+    "memoryTip": "Có bộ thảo đầu (艹) trên cùng → ngày xưa thuốc làm từ thảo mộc. 吃药 (uống thuốc)."
+  },
+  {
+    "vocabId": "hsk2-0169",
+    "id": 469,
+    "level": 2,
+    "hanzi": "药店",
+    "traditional": "藥店",
+    "pinyin": "yàodiàn",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "tiệm thuốc, nhà thuốc",
+    "hanViet": "Dược Điếm",
+    "englishDefs": [
+      "pharmacy; drugstore"
+    ],
+    "memoryTip": "药 (thuốc) + 店 (cửa hàng) = hiệu thuốc."
+  },
+  {
+    "vocabId": "hsk2-0170",
+    "id": 470,
+    "level": 2,
+    "hanzi": "爷爷",
+    "traditional": "爺爺",
+    "pinyin": "yéye",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "ông nội",
+    "hanViet": "Gia Gia",
+    "englishDefs": [
+      "(coll.) paternal grandfather; grandpa"
+    ],
+    "memoryTip": "Đọc chữ thứ hai thanh nhẹ (yéye). Đối ứng với 奶奶 (bà nội)."
+  },
+  {
+    "vocabId": "hsk2-0171",
+    "id": 471,
+    "level": 2,
+    "hanzi": "一会儿",
+    "traditional": "一會兒",
+    "pinyin": "yíhuìr",
+    "pos": "数量、（副）",
+    "posVi": "Số lượng từ / Phó từ",
+    "meaningVi": "một lát, một chốc",
+    "hanViet": "Nhất Hội Nhi",
+    "englishDefs": [
+      "a while",
+      "a moment",
+      "in a moment"
+    ],
+    "memoryTip": "等一会儿 (đợi một lát), 一会儿见 (lát nữa gặp)."
+  },
+  {
+    "vocabId": "hsk2-0172",
+    "id": 472,
+    "level": 2,
+    "hanzi": "已经",
+    "traditional": "已經",
+    "pinyin": "yǐjīng",
+    "pos": "副",
+    "posVi": "Phó từ",
+    "meaningVi": "đã, rồi",
+    "hanViet": "Dĩ Kinh",
+    "englishDefs": [
+      "already"
+    ],
+    "memoryTip": "Thường kết hợp với 了 cuối câu để nhấn mạnh sự việc đã xảy ra: 我已经吃完了."
+  },
+  {
+    "vocabId": "hsk2-0173",
+    "id": 473,
+    "level": 2,
+    "hanzi": "一起",
+    "traditional": "一起",
+    "pinyin": "yìqǐ",
+    "pos": "副",
+    "posVi": "Phó từ",
+    "meaningVi": "cùng nhau",
+    "hanViet": "Nhất Khởi",
+    "englishDefs": [
+      "together; in company (with)",
+      "(in) the same place",
+      "altogether; in total"
+    ],
+    "memoryTip": "Mẫu câu: A 跟 B 一起 + Động từ (Chúng mình cùng nhau đi ăn nhé)."
+  },
+  {
+    "vocabId": "hsk2-0174",
+    "id": 474,
+    "level": 2,
+    "hanzi": "意思",
+    "traditional": "意思",
+    "pinyin": "yìsi",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "ý nghĩa, ý định; hứng thú",
+    "hanViet": "Ý Tư",
+    "englishDefs": [
+      "meaning",
+      "fun",
+      "idea"
+    ],
+    "memoryTip": "是什么意思？(Có nghĩa là gì?), 有意思 (thú vị), 没意思 (nhàm chán)."
+  },
+  {
+    "vocabId": "hsk2-0175",
+    "id": 475,
+    "level": 2,
+    "hanzi": "阴",
+    "traditional": "陰",
+    "pinyin": "yīn",
+    "pos": "形",
+    "posVi": "Tính từ",
+    "meaningVi": "râm mát, âm u (trời nhiều mây)",
+    "hanViet": "Âm",
+    "englishDefs": [
+      "Yin (the negative principle of Yin and Yang)",
+      "overcast (weather)",
+      "shady"
+    ],
+    "memoryTip": "Có bộ nguyệt (月: mặt trăng) → trời râm, không nắng (阴天: trời âm u). Đối nghĩa với 晴 (nắng)."
+  },
+  {
+    "vocabId": "hsk2-0176",
+    "id": 476,
+    "level": 2,
+    "hanzi": "因为",
+    "traditional": "因為",
+    "pinyin": "yīnwèi",
+    "pos": "介、连",
+    "posVi": "Liên từ / Giới từ",
+    "meaningVi": "bởi vì, tại vì",
+    "hanViet": "Nhân Vị",
+    "englishDefs": [
+      "because",
+      "owing to",
+      "on account of"
+    ],
+    "memoryTip": "Thường đi cặp với 所以 (cho nên): 因为..., 所以...."
+  },
+  {
+    "vocabId": "hsk2-0177",
+    "id": 477,
+    "level": 2,
+    "hanzi": "游",
+    "traditional": "游",
+    "pinyin": "yóu",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "bơi; du ngoạn, đi chơi",
+    "hanViet": "Du",
+    "englishDefs": [
+      "to swim",
+      "to travel",
+      "to roam"
+    ],
+    "memoryTip": "Có bộ ba chấm thủy (氵: nước) bên trái: 游泳 (bơi lội), 旅游 (du lịch)."
+  },
+  {
+    "vocabId": "hsk2-0178",
+    "id": 478,
+    "level": 2,
+    "hanzi": "游泳",
+    "traditional": "游泳",
+    "pinyin": "yóuyǒng",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "bơi lội",
+    "hanViet": "Du Vịnh",
+    "englishDefs": [
+      "swimming",
+      "to swim"
+    ],
+    "memoryTip": "Động từ ly hợp (游一次泳: bơi một lần), cả hai chữ đều có bộ ba chấm thủy (氵)."
+  },
+  {
+    "vocabId": "hsk2-0179",
+    "id": 479,
+    "level": 2,
+    "hanzi": "有意思",
+    "traditional": "有意思",
+    "pinyin": "yǒu yìsi",
+    "pos": "",
+    "posVi": "Cụm từ",
+    "meaningVi": "thú vị, hay ho, có ý nghĩa",
+    "hanViet": "Hữu Ý Tư",
+    "englishDefs": [
+      "interesting",
+      "fun",
+      "meaningful"
+    ],
+    "memoryTip": "有 (có) + 意思 (ý vị) = thú vị, hấp dẫn (这本书很有意思)."
+  },
+  {
+    "vocabId": "hsk2-0180",
+    "id": 480,
+    "level": 2,
+    "hanzi": "有时",
+    "traditional": "有時",
+    "pinyin": "yǒushí",
+    "pos": "副",
+    "posVi": "Phó từ",
+    "meaningVi": "thỉnh thoảng, đôi khi, có lúc",
+    "hanViet": "Hữu Thời",
+    "englishDefs": [
+      "sometimes",
+      "now and then"
+    ],
+    "memoryTip": "Dạng rút gọn của 有时候: 有时坐地铁，有时骑车."
+  },
+  {
+    "vocabId": "hsk2-0181",
+    "id": 481,
+    "level": 2,
+    "hanzi": "右",
+    "traditional": "右",
+    "pinyin": "yòu",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bên phải, phía phải",
+    "hanViet": "Hữu",
+    "englishDefs": [
+      "(bound form) right; right-hand side",
+      "(bound form) (politics) right of center",
+      "(bound form) (old) west"
+    ],
+    "memoryTip": "Bên dưới có bộ khẩu (口): tay phải đưa thức ăn lên miệng (口). 往右拐 (rẽ phải)."
+  },
+  {
+    "vocabId": "hsk2-0182",
+    "id": 482,
+    "level": 2,
+    "hanzi": "右边",
+    "traditional": "右邊",
+    "pinyin": "yòubian",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bên phải, phía bên phải",
+    "hanViet": "Hữu Biên",
+    "englishDefs": [
+      "right side",
+      "right, to the right"
+    ],
+    "memoryTip": "右 (phải) + 边 (bên/phía) = phía bên phải."
+  },
+  {
+    "vocabId": "hsk2-0183",
+    "id": 483,
+    "level": 2,
+    "hanzi": "鱼",
+    "traditional": "魚",
+    "pinyin": "yú",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "con cá, món cá",
+    "hanViet": "Ngư",
+    "englishDefs": [
+      "fish"
+    ],
+    "memoryTip": "Chữ tượng hình vẽ đầu, thân có vảy và đuôi cá. Lượng từ: 条 (一条鱼)."
+  },
+  {
+    "vocabId": "hsk2-0184",
+    "id": 484,
+    "level": 2,
+    "hanzi": "远",
+    "traditional": "遠",
+    "pinyin": "yuǎn",
+    "pos": "形",
+    "posVi": "Tính từ",
+    "meaningVi": "xa",
+    "hanViet": "Viễn",
+    "englishDefs": [
+      "far",
+      "distant",
+      "remote"
+    ],
+    "memoryTip": "Có bộ quai xước (辶: bước đi) → phải đi lâu mới tới. Đối nghĩa với 近 (gần)."
+  },
+  {
+    "vocabId": "hsk2-0185",
+    "id": 485,
+    "level": 2,
+    "hanzi": "运动",
+    "traditional": "運動",
+    "pinyin": "yùndòng",
+    "pos": "动、名",
+    "posVi": "Động từ / Danh từ",
+    "meaningVi": "tập thể dục, vận động; thể thao",
+    "hanViet": "Vận Động",
+    "englishDefs": [
+      "to exercise",
+      "sports",
+      "exercise"
+    ],
+    "memoryTip": "做运动 (tập thể dục), 喜欢运动 (thích chơi thể thao)."
+  },
+  {
+    "vocabId": "hsk2-0186",
+    "id": 486,
+    "level": 2,
+    "hanzi": "站",
+    "traditional": "站",
+    "pinyin": "zhàn",
+    "pos": "名",
+    "posVi": "Danh từ / Động từ",
+    "meaningVi": "trạm, bến, ga; đứng",
+    "hanViet": "Trạm",
+    "englishDefs": [
+      "to stand",
+      "station",
+      "to halt"
+    ],
+    "memoryTip": "Có bộ lập (立: đứng) ở bên trái: vừa nghĩa là đứng (站起来), vừa nghĩa là trạm dừng xe (地铁站)."
+  },
+  {
+    "vocabId": "hsk2-0187",
+    "id": 487,
+    "level": 2,
+    "hanzi": "丈夫",
+    "traditional": "丈夫",
+    "pinyin": "zhàngfu",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "chồng",
+    "hanViet": "Trượng Phu",
+    "englishDefs": [
+      "husband"
+    ],
+    "memoryTip": "Cách gọi trang trọng chỉ người chồng. Đối ứng với 妻子 (vợ)."
+  },
+  {
+    "vocabId": "hsk2-0188",
+    "id": 488,
+    "level": 2,
+    "hanzi": "这么",
+    "traditional": "這麼",
+    "pinyin": "zhème",
+    "pos": "代",
+    "posVi": "Đại từ",
+    "meaningVi": "như thế này, đến mức này, vậy sao",
+    "hanViet": "Giá Ma",
+    "englishDefs": [
+      "so much",
+      "this way",
+      "this much"
+    ],
+    "memoryTip": "Đứng trước tính từ để nhấn mạnh mức độ: 这么快 (nhanh thế!), 这么贵 (đắt vậy sao!)."
+  },
+  {
+    "vocabId": "hsk2-0189",
+    "id": 489,
+    "level": 2,
+    "hanzi": "这样",
+    "traditional": "這樣",
+    "pinyin": "zhèyàng",
+    "pos": "代",
+    "posVi": "Đại từ",
+    "meaningVi": "như thế này, kiểu này",
+    "hanViet": "Giá Dạng",
+    "englishDefs": [
+      "like this",
+      "this kind of",
+      "this way"
+    ],
+    "memoryTip": "这 (này) + 样 (kiểu) = như thế này. 这样做 (làm như thế này)."
+  },
+  {
+    "vocabId": "hsk2-0190",
+    "id": 490,
+    "level": 2,
+    "hanzi": "着",
+    "traditional": "著",
+    "pinyin": "zhe",
+    "pos": "助",
+    "posVi": "Trợ từ",
+    "meaningVi": "đang (trạng thái kéo dài hoặc tồn tại)",
+    "hanViet": "Trứ",
+    "englishDefs": [
+      "(continuing action or state)"
+    ],
+    "memoryTip": "Đứng ngay sau động từ chỉ trạng thái duy trì: 门开着 (cửa đang mở), 穿着衣服 (đang mặc áo)."
+  },
+  {
+    "vocabId": "hsk2-0191",
+    "id": 491,
+    "level": 2,
+    "hanzi": "正",
+    "traditional": "正",
+    "pinyin": "zhèng",
+    "pos": "副、（形）",
+    "posVi": "Phó từ / Tính từ",
+    "meaningVi": "đang, đúng lúc; ngay thẳng, chính xác",
+    "hanViet": "Chính",
+    "englishDefs": [
+      "just (at that time)",
+      "right (in that place)",
+      "to correct"
+    ],
+    "memoryTip": "Đặt trước động từ (cùng 呢 cuối câu) diễn tả hành động đang diễn ra: 他正吃饭呢."
+  },
+  {
+    "vocabId": "hsk2-0192",
+    "id": 492,
+    "level": 2,
+    "hanzi": "周",
+    "traditional": "周",
+    "pinyin": "zhōu",
+    "pos": "名、（量）",
+    "posVi": "Danh từ / Lượng từ",
+    "meaningVi": "tuần lễ",
+    "hanViet": "Chu",
+    "englishDefs": [
+      "week",
+      "to make a circuit",
+      "to circle"
+    ],
+    "memoryTip": "Dùng như 星期: 这周 (tuần này), 下周 (tuần sau), 周末 (cuối tuần)."
+  },
+  {
+    "vocabId": "hsk2-0193",
+    "id": 493,
+    "level": 2,
+    "hanzi": "准备",
+    "traditional": "準備",
+    "pinyin": "zhǔnbèi",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "chuẩn bị, dự định",
+    "hanViet": "Chuẩn Bị",
+    "englishDefs": [
+      "to prepare",
+      "to be about to",
+      "to intend"
+    ],
+    "memoryTip": "准备好了 (chuẩn bị xong rồi), 准备去旅游 (dự định đi du lịch)."
+  },
+  {
+    "vocabId": "hsk2-0194",
+    "id": 494,
+    "level": 2,
+    "hanzi": "自己",
+    "traditional": "自己",
+    "pinyin": "zìjǐ",
+    "pos": "代",
+    "posVi": "Đại từ",
+    "meaningVi": "tự mình, bản thân",
+    "hanViet": "Tự Kỷ",
+    "englishDefs": [
+      "oneself",
+      "one's own"
+    ],
+    "memoryTip": "我自己去 (tôi tự đi), 照顾好自己 (chăm sóc tốt cho bản thân)."
+  },
+  {
+    "vocabId": "hsk2-0195",
+    "id": 495,
+    "level": 2,
+    "hanzi": "走",
+    "traditional": "走",
+    "pinyin": "zǒu",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "đi bộ, bước đi; đi, rời đi",
+    "hanViet": "Tẩu",
+    "englishDefs": [
+      "to walk",
+      "to leave",
+      "away (in compound verbs, such as 撤走)"
+    ],
+    "memoryTip": "往前走 (đi thẳng về phía trước), 我走了 (tôi đi đây)."
+  },
+  {
+    "vocabId": "hsk2-0196",
+    "id": 496,
+    "level": 2,
+    "hanzi": "走路",
+    "traditional": "走路",
+    "pinyin": "zǒulù",
+    "pos": "动",
+    "posVi": "Động từ",
+    "meaningVi": "đi bộ",
+    "hanViet": "Tẩu Lộ",
+    "englishDefs": [
+      "to walk; to go on foot",
+      "to leave; to depart",
+      "(informal) to clear off; to beat it"
+    ],
+    "memoryTip": "走 (bước đi) + 路 (đường) = đi bộ (không đi xe)."
+  },
+  {
+    "vocabId": "hsk2-0197",
+    "id": 497,
+    "level": 2,
+    "hanzi": "足球",
+    "traditional": "足球",
+    "pinyin": "zúqiú",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bóng đá",
+    "hanViet": "Túc Cầu",
+    "englishDefs": [
+      "soccer; football",
+      "a soccer ball; a football"
+    ],
+    "memoryTip": "足 (bàn chân) + 球 (quả bóng) = môn bóng dùng chân đá (踢足球)."
+  },
+  {
+    "vocabId": "hsk2-0198",
+    "id": 498,
+    "level": 2,
+    "hanzi": "最",
+    "traditional": "㝡",
+    "pinyin": "zuì",
+    "pos": "副",
+    "posVi": "Phó từ",
+    "meaningVi": "nhất, cực kỳ (so sánh nhất)",
+    "hanViet": "Tối",
+    "englishDefs": [
+      "most, -est",
+      "the best, the most extreme example"
+    ],
+    "memoryTip": "Đứng trước tính từ hoặc động từ tâm lý: 最好 (tốt nhất), 最喜欢 (thích nhất)."
+  },
+  {
+    "vocabId": "hsk2-0199",
+    "id": 499,
+    "level": 2,
+    "hanzi": "左",
+    "traditional": "左",
+    "pinyin": "zuǒ",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bên trái, phía trái",
+    "hanViet": "Tả",
+    "englishDefs": [
+      "left",
+      "the Left (politics)",
+      "east"
+    ],
+    "memoryTip": "Chữ 工 (thợ/công cụ) nằm bên dưới: tay trái cầm dụng cụ. 往左拐 (rẽ trái)."
+  },
+  {
+    "vocabId": "hsk2-0200",
+    "id": 500,
+    "level": 2,
+    "hanzi": "左边",
+    "traditional": "左邊",
+    "pinyin": "zuǒbian",
+    "pos": "名",
+    "posVi": "Danh từ",
+    "meaningVi": "bên trái, phía bên trái",
+    "hanViet": "Tả Biên",
+    "englishDefs": [
+      "left",
+      "the left side",
+      "to the left of"
+    ],
+    "memoryTip": "左 (trái) + 边 (phía/bên) = phía bên trái."
+  }
+]

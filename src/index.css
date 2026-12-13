@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #FAF7F2;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3EDE2;
+  --text-ink: #1C1917;
+  --text-muted: #57534E;
+  --border-ink: #E7DEC8;
+
+  --cinnabar: #C83E2B;
+  --cinnabar-dark: #A62F1E;
+  --jade: #15803D;
+  --amber: #D97706;
+
+  /* Mandarin 4 Tones + Neutral */
+  --tone-1: #DC2626;
+  --tone-2: #D97706;
+  --tone-3: #15803D;
+  --tone-4: #2563EB;
+  --tone-5: #64748B;
+}
+
+.dark {
+  --bg-canvas: #121110;
+  --bg-surface: #1C1917;
+  --bg-subtle: #262220;
+  --text-ink: #F5F5F4;
+  --text-muted: #A8A29E;
+  --border-ink: #332E2A;
+
+  --cinnabar: #E0523D;
+  --cinnabar-dark: #C83E2B;
+  --jade: #22C55E;
+  --amber: #F59E0B;
+
+  --tone-1: #F87171;
+  --tone-2: #FBBF24;
+  --tone-3: #4ADE80;
+  --tone-4: #60A5FA;
+  --tone-5: #94A3B8;
+}
+
+html, body {
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-hanzi {
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.font-hanzi-serif {
+  font-family: 'Noto Serif SC', 'Noto Sans SC', serif;
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.safe-pt {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.18); opacity: 0; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-wave-bar {
+  animation: wave-bar 0.7s ease-in-out infinite;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.28);
+  border-radius: 9999px;
+}

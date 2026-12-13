@@ -1,0 +1,18 @@
+{
+  "name": "HSK 3.0 Reflex Mastery — Vibecoder Antigravity Trần Lê Tất Phong",
+  "short_name": "HSK 3.0 Reflex",
+  "description": "Luyện phản xạ HSK 3.0 từ HSK 1 đến HSK 4 — 100 lần đọc, bỏ Pinyin từ lần 30, phân tích phát âm chuẩn bản xứ.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#C83E2B",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

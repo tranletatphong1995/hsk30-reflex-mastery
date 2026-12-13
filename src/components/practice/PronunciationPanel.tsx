@@ -1,0 +1,150 @@
+import React from 'react';
+import { AlertTriangle, CheckCircle2, Volume2 } from 'lucide-react';
+import type { PronunciationResult } from '../../types';
+import { Badge, Card } from '../ui';
+
+interface PronunciationPanelProps {
+  result: PronunciationResult | null;
+  interimTranscript: string;
+  isListening: boolean;
+  onSpeakWord: (text: string, rate?: number) => void;
+}
+
+export const PronunciationPanel: React.FC<PronunciationPanelProps> = ({
+  result,
+  interimTranscript,
+  isListening,
+  onSpeakWord,
+}) => {
+  if (isListening && !result) {
+    return (
+      <Card padding="sm" className="bg-[var(--bg-subtle)]/70">
+        <div className="text-xs sm:text-sm text-center text-[var(--text-muted)]">
+          {interimTranscript ? (
+            <span>
+              Đang nghe:{' '}
+              <strong className="font-hanzi text-[var(--text-ink)]">{interimTranscript}</strong>
+            </span>
+          ) : (
+            <span>Đang lắng nghe giọng đọc tiếng Trung (zh-CN)... Hãy đọc rõ câu trên.</span>
+          )}
+        </div>
+      </Card>
+    );
+  }
+
+  if (!result) return null;
+
+  const scoreTone =
+    result.nativeScore >= 85
+      ? 'jade'
+      : result.nativeScore >= 65
+      ? 'amber'
+      : 'red';
+
+  const barColor =
+    result.nativeScore >= 85
+      ? 'bg-emerald-500'
+      : result.nativeScore >= 65
+      ? 'bg-amber-500'
+      : 'bg-red-500';
+
+  return (
+    <Card padding="sm" className="space-y-3 border-[var(--border-ink)]">
+      {/* Top Native % Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <div className="text-2xl sm:text-3xl font-extrabold text-[var(--text-ink)]">
+            {result.nativeScore}%
+          </div>
+          <div>
+            <div className="text-xs font-bold text-[var(--text-ink)]">
+              Độ giống người bản xứ
+            </div>
+            {result.transcript && (
+              <div className="text-xs text-[var(--text-muted)]">
+                Nhận diện: <span className="font-hanzi font-semibold">{result.transcript}</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <Badge tone={scoreTone}>
+          {result.nativeScore >= 85
+            ? 'Chuẩn bản xứ'
+            : result.nativeScore >= 65
+            ? 'Khá tốt'
+            : 'Cần sửa phát âm'}
+        </Badge>
+      </div>
+
+      {/* 3 Sub-metrics */}
+      <div className="grid grid-cols-3 gap-2 text-xs">
+        <div className="p-2 rounded-xl bg-[var(--bg-subtle)]">
+          <div className="text-[var(--text-muted)] text-[11px]">Âm tiết</div>
+          <div className="font-bold text-sm">{result.syllableScore}%</div>
+          <div className="h-1.5 rounded-full bg-black/10 dark:bg-white/10 mt-1 overflow-hidden">
+            <div className={`h-full ${barColor}`} style={{ width: `${result.syllableScore}%` }} />
+          </div>
+        </div>
+        <div className="p-2 rounded-xl bg-[var(--bg-subtle)]">
+          <div className="text-[var(--text-muted)] text-[11px]">Thanh điệu</div>
+          <div className="font-bold text-sm">{result.toneScore}%</div>
+          <div className="h-1.5 rounded-full bg-black/10 dark:bg-white/10 mt-1 overflow-hidden">
+            <div className={`h-full ${barColor}`} style={{ width: `${result.toneScore}%` }} />
+          </div>
+        </div>
+        <div className="p-2 rounded-xl bg-[var(--bg-subtle)]">
+          <div className="text-[var(--text-muted)] text-[11px]">Nhịp & Độ trôi</div>
+          <div className="font-bold text-sm">{result.fluencyScore}%</div>
+          <div className="h-1.5 rounded-full bg-black/10 dark:bg-white/10 mt-1 overflow-hidden">
+            <div className={`h-full ${barColor}`} style={{ width: `${result.fluencyScore}%` }} />
+          </div>
+        </div>
+      </div>
+
+      <p className="text-xs text-[var(--text-muted)] flex items-start gap-1.5">
+        {result.wrongWords.length === 0 ? (
+          <CheckCircle2 className="w-4 h-4 text-[var(--jade)] shrink-0 mt-0.5" />
+        ) : (
+          <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+        )}
+        <span>{result.summaryVi}</span>
+      </p>
+
+      {/* Specific Wrong Words List */}
+      {result.wrongWords.length > 0 && (
+        <div className="space-y-1.5 pt-1 border-t border-[var(--border-ink)]">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            Chi tiết từ đọc chưa chuẩn ({result.wrongWords.length} từ):
+          </div>
+          <div className="space-y-1.5">
+            {result.wrongWords.map((w, i) => (
+              <div
+                key={`${w.token.text}-${i}`}
+                className="flex items-center justify-between gap-2 p-2 rounded-xl bg-red-500/8 border border-red-500/20 text-xs"
+              >
+                <div className="min-w-0">
+                  <span className="font-hanzi text-base font-bold text-red-700 dark:text-red-300 mr-2">
+                    {w.token.text}
+                  </span>
+                  <span className="text-[var(--text-ink)]">
+                    {w.tipVi || `Cần đọc chuẩn: ${w.token.pinyin}`}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onSpeakWord(w.token.text, 0.65)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-ink)] font-semibold hover:bg-[var(--bg-subtle)] shrink-0 cursor-pointer"
+                >
+                  <Volume2 className="w-3.5 h-3.5 text-[var(--cinnabar)]" />
+                  Nghe chậm
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </Card>
+  );
+};

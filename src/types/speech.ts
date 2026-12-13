@@ -1,0 +1,63 @@
+import type { SentenceToken } from './curriculum';
+
+export type PhonemeStatus = 'correct' | 'tone_error' | 'near_phonetic' | 'wrong' | 'missing';
+
+export interface CharacterPronunciationFeedback {
+  index: number;
+  targetChar: string;
+  spokenChar: string;
+  targetPinyin: string;
+  spokenPinyin: string;
+  targetTone: number;
+  spokenTone: number;
+  acceptedTones: number[];
+  status: PhonemeStatus;
+  score: number;
+  tipVi?: string;
+}
+
+export interface WordPronunciationFeedback {
+  tokenIndex: number;
+  token: SentenceToken;
+  status: PhonemeStatus;
+  score: number;
+  spokenPinyin: string;
+  tipVi?: string;
+  characters: CharacterPronunciationFeedback[];
+}
+
+export interface AcousticMetrics {
+  durationMs: number;
+  averageVolume: number;
+  peakVolume: number;
+  voicedRatio: number;
+  pitchVariance: number;
+}
+
+export interface AsrAlternative {
+  transcript: string;
+  confidence: number;
+}
+
+export interface PronunciationResult {
+  nativeScore: number;
+  syllableScore: number;
+  toneScore: number;
+  fluencyScore: number;
+  asrConfidence: number;
+  transcript: string;
+  isPassable: boolean;
+  summaryVi: string;
+  wordFeedback: WordPronunciationFeedback[];
+  characterFeedback: CharacterPronunciationFeedback[];
+  wrongWords: WordPronunciationFeedback[];
+  timestamp: number;
+}
+
+export interface SpeechCapability {
+  speechRecognitionSupported: boolean;
+  speechSynthesisSupported: boolean;
+  mediaRecorderSupported: boolean;
+  audioContextSupported: boolean;
+  isSecureContext: boolean;
+}
